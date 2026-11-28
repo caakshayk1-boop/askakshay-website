@@ -503,13 +503,6 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);background:v
 .hero{padding-bottom:clamp(28px,4vw,48px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,64px);align-items:center}
 h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spacing:-2.6px}
-.hero-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;opacity:0;animation:fadeUp .8s var(--ease) .95s forwards}
-.hero-paths a{display:flex;flex-direction:column;gap:3px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
-  transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s}
-.hero-paths a:hover{border-color:var(--lime-line);transform:translateY(-3px);background:var(--surface2)}
-.hero-paths i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--lime);letter-spacing:1.5px}
-.hero-paths b{font-size:14px;font-weight:700;letter-spacing:-.3px}
-.hero-paths span{font-size:12px;color:var(--muted);line-height:1.45}
 .hero-viz{border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--bg2));border-radius:18px;padding:clamp(18px,2.4vw,28px);
   opacity:0;animation:fadeUp .9s var(--ease) .8s forwards;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .viz-k{font-family:var(--mono);font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
@@ -522,7 +515,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 .vv{font-size:15px;font-weight:700;text-align:right}
 .viz-foot{margin:22px 0 16px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.65}
 .viz-foot b{color:var(--text)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-paths{grid-template-columns:1fr}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 /* store */
 .sec{padding:clamp(48px,6.5vw,84px) 0}
 .book-grid{align-items:stretch}
@@ -539,7 +532,22 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 .book-card:hover .book-cover{transform:rotate(-1.5deg) translateY(-2px)}
 .book-cover{transition:transform .5s var(--ease)}
 @media(max-width:520px){.book-card{flex-direction:column}.book-cover{flex-basis:auto;min-height:150px;width:100%}}
-@media(prefers-reduced-motion:reduce){.vbar i{animation:none;width:var(--w)}.hero-viz,.hero-paths{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.vbar i{animation:none;width:var(--w)}.hero-viz{animation:none;opacity:1}}
+/* Decision finder: static links, usable without scripts. */
+.nav a{color:var(--muted)}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.decision{min-width:0;display:flex;flex-direction:column;gap:9px;padding:clamp(18px,2.5vw,28px);
+  background:var(--surface);border:1px solid var(--line2);border-radius:16px;border-top:2px solid var(--lime)}
+.decision-label{font:500 .68rem/1.5 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.decision h3{font-size:clamp(20px,2.2vw,26px);line-height:1.15;letter-spacing:-.025em}
+.decision p{color:var(--muted);font-size:14px;margin-bottom:8px}
+.decision a{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:8px;line-height:1.3}
+.decision-primary{margin-top:auto;font-weight:700;color:var(--text)}
+.decision-primary span,.decision-reading span{flex:none}
+.decision a:hover{text-decoration:underline;text-underline-offset:4px}
+.decision-reading{color:var(--muted);font-size:13px;border-top:1px solid var(--line);width:100%}
+@media(max-width:720px){.decision-grid,.project-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Akshay K Kothari",
@@ -567,7 +575,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
       <span class="br">[</span>ask<b>akshay</b><span class="br">]</span><span class="dot"></span>
     </a>
     <div class="stamp">
-      <span class="live"><i></i>Available</span>
+      <span class="live"><i></i>Finance &amp; tools</span>
       <span class="d" id="clock">—</span>
       <button class="tbtn" id="themeBtn" aria-label="Toggle colour theme" title="Toggle theme">
         <svg id="icSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.2M12 20.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M1.5 12h2.2M20.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
@@ -581,18 +589,13 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 <!-- ═══ NAV ═══ -->
 <nav class="nav" aria-label="Section navigation">
   <div class="nav-in" id="navin">
-    <a href="#build"><i>00</i>Build</a>
-    <a href="#store"><i>01</i>Store</a>
-    <a href="#tools"><i>02</i>Tools</a>
-    <a href="#services"><i>03</i>Services</a>
-    <a href="#numbers"><i>04</i>Numbers</a>
-    <a href="#cases"><i>05</i>Cases</a>
-    <a href="#proof"><i>06</i>Proof</a>
-    <a href="#essays"><i>07</i>Essays</a>
-    <a href="#notes"><i>08</i>Notes</a>
-    <a href="#contact"><i>09</i>Contact</a>
-    <a href="network.html">Network</a>
-    <a href="sponsor.html">Sponsor</a>
+    <a href="#start">Start here</a>
+    <a href="#build">Projects</a>
+    <a href="#store">Store</a>
+    <a href="#tools">Tools</a>
+    <a href="#services">Services</a>
+    <a href="#essays">Essays</a>
+    <a href="#notes">Newsletter</a>
   </div>
 </nav>
 
@@ -611,12 +614,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
       <p class="hero-sub">I'm Akshay, a CA with 10 years in FP&amp;A. I build the models, tools and workflows that founders and finance teams use to make money decisions, and I match them with vetted specialists when the job is bigger than my desk.</p>
       <div class="hero-cta">
         <a class="btn solid" href="https://wa.me/919836665840?text=Hi%20Akshay%2C%20I%27d%20like%20to%20discuss%20a%20Business%20Case%20Review" target="_blank" rel="noopener">Book a Business Case Review <span>↗</span></a>
-        <a class="btn ghost" href="#numbers">Try a free tool →</a>
-      </div>
-      <div class="hero-paths" role="list">
-        <a role="listitem" href="#services"><i>01</i><b>I need finance help</b><span>Services and the vetted network</span></a>
-        <a role="listitem" href="#essays"><i>02</i><b>I want to learn</b><span>Essays and Margin Notes</span></a>
-        <a role="listitem" href="sponsor.html"><i>03</i><b>I'm a brand</b><span>Sponsor the newsletter</span></a>
+        <a class="btn ghost" href="#start">Find the right tool →</a>
       </div>
     </div>
     <aside class="hero-viz" aria-label="Illustrative example: profit is not cash">
@@ -641,36 +639,66 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 
 <main id="main">
 
+<!-- ═══ START HERE ═══ -->
+<section class="sec" id="start" aria-labelledby="start-title">
+  <div class="shead">
+    <div>
+      <div class="kicker">Start here</div>
+      <h2 class="sh" id="start-title">What are you <em>deciding?</em></h2>
+      <p class="sdesc">Start with the question in front of you. Use the free tool first, then read the companion piece to understand what the numbers mean.</p>
+    </div>
+  </div>
+
+  <div class="decision-grid">
+    <article class="decision">
+      <span class="decision-label">01 / CASH FLOW</span>
+      <h3>Will I have enough cash to cover payroll?</h3>
+      <p>Put payroll, supplier bills and expected receipts on the same timeline. Check the days when a late payment would leave you short.</p>
+      <a class="decision-primary" href="cashflow.html">Open the cash flow tracker <span aria-hidden="true">→</span></a>
+      <a class="decision-reading" href="essay-006.html#run-the-check">Try the late-invoice exercise <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="decision">
+      <span class="decision-label">02 / UNIT ECONOMICS</span>
+      <h3>Can this business make money?</h3>
+      <p>See how price, cost and sales volume affect the break-even point before you commit more money.</p>
+      <a class="decision-primary" href="viability.html">Check business viability <span aria-hidden="true">→</span></a>
+      <a class="decision-reading" href="essay-004.html">Understand unit economics <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="decision">
+      <span class="decision-label">03 / CAPITAL SPEND</span>
+      <h3>Is this project worth funding?</h3>
+      <p>Compare the upfront cost with the cash the project could bring in over time. See what changes if the cash arrives late.</p>
+      <a class="decision-primary" href="npv.html">Run the investment calculator <span aria-hidden="true">→</span></a>
+      <a class="decision-reading" href="#services">Get a second opinion on the numbers <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
+
 <!-- ═══ 00 · BUILD ═══ -->
-<section class="sec" id="build">
-  <div class="shead rv">
+<section class="sec" id="build" aria-labelledby="build-title">
+  <div class="shead">
     <div>
       <div class="kicker">§ 00 — What I Build</div>
-      <h2 class="sh">Boring tools. <em>Real revenue.</em></h2>
-      <p class="sdesc">Most AI builders lack domain knowledge. Most finance operators can't build. I do both. Explore my live project and what's in development.</p>
+      <h2 class="sh" id="build-title">Software for <em>finance work.</em></h2>
+      <p class="sdesc">I build tools that show what changed, how the numbers were calculated, and what to check before you act.</p>
     </div>
   </div>
 
-  <div class="posbar rv">
-    <span class="side">Finance operators</span>
-    <span class="rule"></span>
-    <span class="mid">Domain knowledge + execution</span>
-    <span class="rule"></span>
-    <span class="side">AI developers</span>
-  </div>
-
-  <div class="grid" style="grid-template-columns:1fr">
-    <div class="card rv">
-      <div class="ctop"><span class="ceyebrow">Finance systems · automation · decision support</span><span class="badge">Focus</span></div>
-      <h3>Build the decision layer, not another dashboard.</h3>
-      <p>I work at the seam between finance expertise and practical software: clarifying the workflow, testing the logic, automating the repetitive work and keeping the final decision understandable to the person who owns it.</p>
-      <div class="chips"><span class="chip">FP&amp;A workflows</span><span class="chip">Scenario thinking</span><span class="chip">AI-assisted operations</span><span class="chip">Explainable outputs</span></div>
-      <div class="cfoot"><span class="meta">Domain knowledge + execution</span><span class="go">See the guides <span>→</span></span></div>
-    </div>
-  </div>
-
-  <div class="quote rv">
-    <p><b>The opportunity:</b> finance teams are drowning in Excel, PowerPoint, variance analysis and repetitive commentary. They need automation. They need someone who understands the problem <em>and</em> can build the solution. Most AI developers don't understand the problem. I do.</p>
+  <div class="decision-grid project-grid">
+    <article class="decision">
+      <span class="decision-label">OPEN PROJECT / EQUITY RESEARCH</span>
+      <h3>Alpha Research Desk</h3>
+      <p>Follow Indian companies and see what changed since your last review. Go straight from a change to its source. Built for research, not buy or sell calls.</p>
+      <a class="decision-primary" href="https://alpha.askakshay.com/">Open Alpha <span aria-hidden="true">↗</span></a>
+      <a class="decision-reading" href="essay-010.html">Read the annual-report guide <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="decision">
+      <span class="decision-label">CLIENT WORK / FINANCE OPERATIONS</span>
+      <h3>FP&amp;A workflows</h3>
+      <p>Turn recurring reporting, forecast updates and variance reviews into repeatable workflows. Keep assumptions visible so finance teams can review the output.</p>
+      <a class="decision-primary" href="#services">Explore finance services <span aria-hidden="true">→</span></a>
+      <a class="decision-reading" href="essay-008.html">Read the budget vs. forecast guide <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
@@ -799,7 +827,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
     <a class="srow mark" href="https://wa.me/919836665840?text=Hi%20Akshay%2C%20I%27d%20like%20to%20know%20more%20about%20AI%20FP%26A%20automation" target="_blank" rel="noopener">
       <div class="n">AI</div>
       <div><div class="name">AI FP&amp;A <em>automation</em></div><div class="tag">New · book a demo</div></div>
-      <div class="d">Upload your Excel. Get variance commentary, budget tracking and an executive summary — automatically. Reporting time cut from eight hours to twenty minutes. <b>WhatsApp to enquire →</b></div>
+      <div class="d">Upload your Excel. Get variance commentary, budget tracking and an executive summary — automatically. Review the outputs before they go into a board pack. <b>WhatsApp to enquire →</b></div>
       <div class="arr">↗</div>
     </a>
   </div>
@@ -953,7 +981,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 <div class="strip">
   <div class="strip-in">
     <div>
-      <div class="k"><i></i>2 client slots currently open</div>
+      <div class="k"><i></i>Client enquiries</div>
       <h4>Start with a Business Case Review — async, 48hr turnaround, written PDF output.</h4>
     </div>
     <a class="btn solid" href="https://wa.me/919836665840?text=Hi%20Akshay%2C%20I%27d%20like%20to%20discuss%20a%20Business%20Case%20Review" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a>
