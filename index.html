@@ -536,7 +536,12 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
 /* Decision finder: static links, usable without scripts. */
 .nav a{color:var(--muted)}
 .decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-intro{margin:0 0 14px;color:var(--muted);font-size:14px}
+.project-grid .decision:nth-child(1){border-top-color:#E9B755}
+.project-grid .decision:nth-child(2){border-top-color:#45C6B7}
+.project-grid .decision:nth-child(3){border-top-color:#AA96F7}
+.project-note{margin:14px 0 0;color:var(--muted);font-size:13px}
+.project-client{margin-top:20px;max-width:620px}
 .decision{min-width:0;display:flex;flex-direction:column;gap:9px;padding:clamp(18px,2.5vw,28px);
   background:var(--surface);border:1px solid var(--line2);border-radius:16px;border-top:2px solid var(--lime)}
 .decision-label{font:500 .68rem/1.5 var(--mono);letter-spacing:.08em;color:var(--muted)}
@@ -684,22 +689,36 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
     </div>
   </div>
 
+  <p class="project-intro">Three Indian equity projects, three different jobs: research a company, test a rule, or follow a model portfolio.</p>
   <div class="decision-grid project-grid">
     <article class="decision">
-      <span class="decision-label">OPEN PROJECT / EQUITY RESEARCH</span>
-      <h3>Alpha Research Desk</h3>
-      <p>Follow Indian companies and see what changed since your last review. Go straight from a change to its source. Built for research, not buy or sell calls.</p>
+      <span class="decision-label">01 / THE RESEARCH DESK</span>
+      <h3>Alpha</h3>
+      <p>Screen and compare Indian companies using dated figures and linked sources. Read weekly studies and review what changed on your watchlist.</p>
       <a class="decision-primary" href="https://alpha.askakshay.com/">Open Alpha <span aria-hidden="true">↗</span></a>
       <a class="decision-reading" href="essay-010.html">Read the annual-report guide <span aria-hidden="true">→</span></a>
     </article>
     <article class="decision">
-      <span class="decision-label">CLIENT WORK / FINANCE OPERATIONS</span>
-      <h3>FP&amp;A workflows</h3>
-      <p>Turn recurring reporting, forecast updates and variance reviews into repeatable workflows. Keep assumptions visible so finance teams can review the output.</p>
-      <a class="decision-primary" href="#services">Explore finance services <span aria-hidden="true">→</span></a>
-      <a class="decision-reading" href="essay-008.html">Read the budget vs. forecast guide <span aria-hidden="true">→</span></a>
+      <span class="decision-label">02 / THE NIGHTLY RULES LAB</span>
+      <h3>Tripwire</h3>
+      <p>See how fixed swing rules perform after the market closes. It keeps gains and losses in a public paper record, measured in units of initial risk (R).</p>
+      <a class="decision-primary" href="https://tripwire.askakshay.com/">Open Tripwire <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="decision">
+      <span class="decision-label">03 / THE WEEKLY PAPER PORTFOLIO</span>
+      <h3>Rulebook</h3>
+      <p>Follow weekly value screens in a model portfolio held for weeks, with results tracked in rupees against a benchmark. The old web address still hosts Rulebook.</p>
+      <a class="decision-primary" href="https://lockedfree.askakshay.com/">Open Rulebook <span aria-hidden="true">↗</span></a>
     </article>
   </div>
+  <p class="project-note">These projects are for research and education. No real trades are placed and no buy or sell calls are made here.</p>
+  <article class="decision project-client">
+    <span class="decision-label">CLIENT WORK / FINANCE OPERATIONS</span>
+    <h3>FP&amp;A workflows</h3>
+    <p>Turn recurring reporting, forecast updates and variance reviews into repeatable workflows. Keep assumptions visible so finance teams can review the output.</p>
+    <a class="decision-primary" href="#services">Explore finance services <span aria-hidden="true">→</span></a>
+    <a class="decision-reading" href="essay-008.html">Read the budget vs. forecast guide <span aria-hidden="true">→</span></a>
+  </article>
 </section>
 
 <!-- ═══ 01 · STORE ═══ -->
@@ -725,7 +744,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
         <h3>The App Builder’s Bluebook</h3>
         <p>A practical path from a daily problem to a useful, protectable, launchable app — with validation, Claude Code/Codex prompts, testing, security and operating rhythms.</p>
         <div class="book-points"><span>55 capsules</span><span>AI-assisted build</span><span>Templates</span></div>
-        <div class="book-actions"><a class="go" href="store.html#bluebook">View product <span>↗</span></a><span class="price"><small>Launch price</small><span>₹1,499 <em>/ $19</em></span></span></div>
+        <div class="book-actions"><a class="go" href="store.html#bluebook">View product <span>↗</span></a><span class="price"><small>Launch price</small><span>₹1,499 <em>/ approx. $19</em></span></span></div>
       </div>
     </article>
     <article class="book-card rv d1">
@@ -740,11 +759,11 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
         <h3>The Roam Edit</h3>
         <p>Seventeen digestible lessons for turning travel taste into useful content, a loyal audience and a real business — without fake growth or generic advice.</p>
         <div class="book-points"><span>17 pills</span><span>5 templates</span><span>90-day plan</span></div>
-        <div class="book-actions"><a class="go" href="store.html#roam">View product <span>↗</span></a><span class="price"><small>Launch price</small><span>₹1,199 <em>/ $15</em></span></span></div>
+        <div class="book-actions"><a class="go" href="store.html#roam">View product <span>↗</span></a><span class="price"><small>Launch price</small><span>₹1,199 <em>/ approx. $15</em></span></span></div>
       </div>
     </article>
   </div>
-  <div class="store-note rv"><b>Want a taste first?</b> Download the free sampler with selected pages from both books. Full PDFs are delivered after payment; until a Razorpay/Stripe payment link is added, the store opens a pre-filled WhatsApp request so you can complete the sale manually.</div>
+  <div class="store-note rv"><b>Want a taste first?</b> <a href="store.html#sampler">Get the free sampler</a>. There is no online checkout. To order a full PDF, ask on WhatsApp and confirm availability, the price and how it will be delivered before you pay.</div>
 </section>
 
 <!-- ═══ 01 · TOOLS ═══ -->
