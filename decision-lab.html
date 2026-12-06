@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090A">
+<title>Decision Lab — Finance, AI and business tools | Ask Akshay</title>
+<meta name="description" content="Practical finance, AI and business decision resources from Akshay K Kothari: calculators, essays, workflows, case studies and tools.">
+<link rel="canonical" href="https://askakshay.com/decision-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decision Lab — Finance, AI and business tools | Ask Akshay">
+<meta property="og:description" content="Practical finance, AI and business decision resources from Akshay K Kothari: calculators, essays, workflows, case studies and tools.">
+<meta property="og:url" content="https://askakshay.com/decision-lab.html">
+<meta property="og:image" content="https://askakshay.com/assets/og.png">
+<meta property="og:image:alt" content="Ask Akshay — Finance explained. AI applied.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Decision Lab — Finance, AI and business tools | Ask Akshay">
+<meta name="twitter:description" content="Practical finance, AI and business decision resources from Akshay K Kothari: calculators, essays, workflows, case studies and tools.">
+<meta name="twitter:image" content="https://askakshay.com/assets/og.png">
+<meta name="twitter:image:alt" content="Ask Akshay — Finance explained. AI applied.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css">
+<style>
+  .lab-nav{position:sticky;top:60px;z-index:290;background:rgba(8,9,10,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  .lab-nav-in{max-width:1100px;margin:0 auto;padding:0 var(--gut);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .lab-nav-in::-webkit-scrollbar{display:none}
+  .lab-nav a{padding:11px 13px;font-family:var(--mono);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);white-space:nowrap;transition:color .25s}
+  .lab-nav a:hover{color:var(--lime)}
+  .lab-section{padding:clamp(44px,7vw,78px) 0;border-top:1px solid var(--line)}
+  .lab-section:first-of-type{border-top:0}
+  .section-label{font-family:var(--mono);font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+  .section-label span{color:var(--dim)}
+  .section-copy{max-width:62ch;color:var(--muted);line-height:1.7;margin-top:12px}
+  .path-grid,.resource-grid,.build-grid,.format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .resource-grid{grid-template-columns:repeat(2,1fr)}
+  .build-grid{grid-template-columns:repeat(4,1fr)}
+  .format-grid{grid-template-columns:repeat(3,1fr)}
+  .lab-card{height:100%;display:flex;flex-direction:column}
+  .lab-card h3{margin-bottom:9px}
+  .lab-card p{margin-bottom:16px}
+  .lab-card .cfoot{margin-top:auto}
+  .card-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);margin-bottom:13px}
+  .resource-group{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px}
+  .resource-group h3{font-size:20px;letter-spacing:-.6px;margin-bottom:7px}
+  .resource-group>p{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+  .resource-list{list-style:none;border-top:1px solid var(--line)}
+  .resource-list li{border-bottom:1px solid var(--line)}
+  .resource-list a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0;font-size:14px;transition:color .25s, padding-left .25s var(--ease)}
+  .resource-list a:hover{color:var(--lime);padding-left:5px}
+  .resource-list small{font-family:var(--mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .bridge{border:1px solid var(--line);border-left:2px solid var(--lime);background:linear-gradient(135deg,var(--surface),var(--bg2));border-radius:0 16px 16px 0;padding:clamp(22px,3.5vw,34px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .bridge h3{font-size:clamp(21px,3vw,30px);letter-spacing:-1px;line-height:1.15}
+  .bridge p{max-width:58ch;color:var(--muted);font-size:13.5px;line-height:1.7;margin-top:9px}
+  .muted-note{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-top:12px}
+  @media(max-width:900px){.build-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.path-grid,.resource-grid,.format-grid{grid-template-columns:1fr}.build-grid{grid-template-columns:1fr 1fr}.resource-list a{display:block}.resource-list small{display:block;margin-top:4px}}
+  @media(max-width:420px){.build-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="assets/decision-lab.css">
+</head>
+<body class="decision-surface">
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="index.html" class="brand" aria-label="Ask Akshay — home"><span class="br">[</span>ask<b>akshay</b><span class="br">]</span><span class="dot"></span></a>
+    <div class="lab-header-actions"><a class="back" href="index.html">Home</a><button class="theme-switch" data-theme-switch type="button" aria-label="Switch to light theme">Light</button></div>
+  </div>
+</header>
+
+<nav class="lab-nav" aria-label="Decision Lab sections">
+  <div class="lab-nav-in">
+    <a href="#instagram">From Instagram</a>
+    <a href="#start">01 Start here</a>
+    <a href="#library">02 Library</a>
+    <a href="#building">03 Building</a>
+    <a href="#collaborate">04 Collaborate</a>
+    <a href="#services">05 Services</a>
+    <a href="#contact">06 Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="head" id="top">
+    <div class="orb" aria-hidden="true"></div>
+    <div class="eyebrow">§ Decision Lab · Ask Akshay</div>
+    <h1>Finance explained.<br><em>AI applied.</em></h1>
+    <p class="lead">Better decisions built. The deeper version of the short explanation: checked numbers, small models and useful workflows. Start with the question you came here for.</p>
+    <div class="lab-actions"><a class="btn" href="#instagram">Find your lesson →</a><a class="btn ghost" href="#library">Browse the library →</a></div>
+    <div class="railstats">
+      <div class="s"><div class="v">01</div><div class="k">Learn the mechanism</div></div>
+      <div class="s"><div class="v">02</div><div class="k">Try the example</div></div>
+      <div class="s"><div class="v">03</div><div class="k">Inspect the limits</div></div>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="lab-section" id="instagram" aria-labelledby="instagram-title">
+      <div class="section-label">Start here / From @askakshayfinance</div>
+      <div class="lab-intro">
+        <div><h2 id="instagram-title">You saw the short version.<br>Here is the working example.</h2><p class="section-copy">No keyword DM. No paywall to understand the lesson. Choose the topic, change an assumption and take the sample with you.</p></div>
+        <div class="lab-number"><span class="lab-tag">One credit sale / Hypothetical</span><strong>+400</strong><p>Gross profit recognized.</p><strong class="alarm">−600</strong><p>Cash movement before the invoice is collected. Same transaction. Different question.</p></div>
+      </div>
+      <div class="lesson-grid">
+        <a class="lesson-card" href="profit-vs-cash.html"><span class="lab-tag">Finance / One number · 01</span><h3>You made a profit.<br>Where is the cash?</h3><p>Try a credit-sale model. Separate gross profit, collection and the outstanding invoice.</p><span class="go">Read + try + download →</span></a>
+        <a class="lesson-card" href="contribution-and-break-even.html"><span class="lab-tag">Finance / Before you approve · 01</span><h3>Revenue is not your<br>break-even number.</h3><p>Calculate contribution per unit. Then see how a price cut changes the units needed to cover fixed costs.</p><span class="go">Read + try + download →</span></a>
+        <a class="lesson-card" href="ai-reporting-workflow.html"><span class="lab-tag">AI / For operators · 01</span><h3>Let code calculate.<br>Let AI draft. You approve.</h3><p>A dummy expense report, deterministic checks and a prompt that leaves missing causes visible.</p><span class="go">Inspect + check + download →</span></a>
+      </div>
+      <p class="lab-note">These are original educational companions. Examples are hypothetical. No Instagram feed is embedded or scraped. New lessons can join these recurring series after review.</p>
+    </section>
+    <section class="lab-section" id="start" aria-labelledby="start-title">
+      <div class="section-label"><span>01 /</span> Start here</div>
+      <h2 id="start-title">Choose the decision in front of you.</h2>
+      <p class="section-copy">Three ways in. Start with the numbers, understand the systems, or see what happens when finance domain knowledge meets product execution.</p>
+      <div class="path-grid">
+        <a class="card lab-card rv" href="#library-finance">
+          <div class="card-tag">Finance</div>
+          <h3>Make the numbers legible.</h3>
+          <p>Run the model, read the case, and build a better view of cash, returns, margins and business quality.</p>
+          <div class="cfoot"><span class="meta">Calculators · essays · cases</span><span class="go">Start <span>→</span></span></div>
+        </a>
+        <a class="card lab-card rv" href="#library-ai">
+          <div class="card-tag">AI</div>
+          <h3>Apply it to the work.</h3>
+          <p>See practical workflows for finance and operators, with the limits and trade-offs left visible.</p>
+          <div class="cfoot"><span class="meta">Workflows · products</span><span class="go">Explore <span>→</span></span></div>
+        </a>
+        <a class="card lab-card rv" href="#building">
+          <div class="card-tag">Building</div>
+          <h3>Follow the systems.</h3>
+          <p>Explore the products, experiments and operating ideas being turned into working tools.</p>
+          <div class="cfoot"><span class="meta">Vision · Alpha</span><span class="go">See the work <span>→</span></span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="lab-section" id="library" aria-labelledby="library-title">
+      <div class="section-label"><span>02 /</span> Resource library</div>
+      <h2 id="library-title">Use the library before you make the call.</h2>
+      <p class="section-copy">Existing tools and structured reading for founders, finance teams and operators. Start with the original companions above, then explore the wider collection. Check each resource's assumptions before applying it.</p>
+      <div class="resource-grid">
+        <article class="resource-group rv" id="library-finance">
+          <h3>Finance clarity</h3>
+          <p>Start with the question, then choose the smallest model that can answer it.</p>
+          <ul class="resource-list">
+            <li><a href="ai-reporting-workflow.html">AI Reporting: Calculation to Review <small>Checked dummy example</small></a></li>
+            <li><a href="viability.html">Business Viability Calculator <small>Break-even · runway</small></a></li>
+            <li><a href="npv.html">NPV &amp; Investment Calculator <small>NPV · IRR · payback</small></a></li>
+            <li><a href="moat.html">Moat Scorecard <small>Business quality</small></a></li>
+            <li><a href="calculators.html">Finance Calculators <small>Six tools</small></a></li>
+            <li><a href="cashflow.html">90-Day Cash Flow Tracker <small>Cash position</small></a></li>
+            <li><a href="cases.html">Case Studies <small>Zepto · DMart · Nykaa</small></a></li>
+          </ul>
+        </article>
+        <article class="resource-group rv" id="library-ai">
+          <h3>AI for operators</h3>
+          <p>Product surfaces and workflows for seeing change, modelling consequences and removing repetitive work.</p>
+          <ul class="resource-list">
+            <li><a href="https://vision.askakshay.com" target="_blank" rel="noopener">Vision <small>Scenario studio · market signals ↗</small></a></li>
+            <li><a href="index.html#services">Services <small>Automation · reporting</small></a></li>
+            <li><a href="index.html#build">Build overview <small>Products in context</small></a></li>
+          </ul>
+        </article>
+        <article class="resource-group rv" id="library-reading">
+          <h3>Reading and reasoning</h3>
+          <p>Short pieces that turn familiar finance language into a usable decision framework.</p>
+          <ul class="resource-list">
+            <li><a href="essays.html">All essays <small>12 published</small></a></li>
+            <li><a href="essay-012.html">Why EBITDA lies <small>Valuation</small></a></li>
+            <li><a href="essay-008.html">Budget vs forecast <small>Forecasting</small></a></li>
+            <li><a href="essay-006.html">Working capital <small>Operations</small></a></li>
+            <li><a href="essay-001.html">Profit vs cash <small>Foundations</small></a></li>
+          </ul>
+        </article>
+        <article class="resource-group rv" id="library-downloads">
+          <h3>Tools and templates</h3>
+          <p>Downloadable models and practical starting points for the next conversation.</p>
+          <ul class="resource-list">
+            <li><a href="assets/AskAkshay_NPV_ROI_Calculator.xlsx" download>NPV &amp; ROI Excel Model <small>Workbook ↓</small></a></li>
+            <li><a href="assets/Business_Viability_Guide_AskAkshay.pdf" target="_blank" rel="noopener">Business Viability Guide <small>PDF guide ↗</small></a></li>
+            <li><a href="assets/Business_Viability_Calculator_AskAkshay.xlsx" download>Business Viability Model <small>Workbook ↓</small></a></li>
+            <li><a href="index.html#notes">Margin Notes <small>Newsletter</small></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-section" id="building" aria-labelledby="building-title">
+      <div class="section-label"><span>03 /</span> What I am building</div>
+      <h2 id="building-title">Products for the questions after the spreadsheet.</h2>
+      <p class="section-copy">Start with the local educational workflow: three expense rows, checked totals, no model API. Then explore the wider product links. A public link is not a claim about verified performance or access.</p>
+      <div class="bridge"><div><span class="lab-tag">Build note / What this demo actually does</span><h3>One input. One calculation.<br>One review boundary.</h3><p>The reporting companion calculates a hypothetical variance in your browser. It does not send data to AI, read your files or approve a report. The prompt is a template you can review separately.</p></div><a class="btn" href="ai-reporting-workflow.html#mechanism">Inspect the mechanism →</a></div>
+      <div class="build-grid">
+        <a class="card lab-card rv" href="https://vision.askakshay.com" target="_blank" rel="noopener">
+          <div class="card-tag">01 · Live</div>
+          <h3>Vision</h3>
+          <p>The planning room: model the next twelve months, stress them against live FX, oil and rates, and watch cash move. Scenario studio, market signals and a runway check in one place.</p>
+          <div class="cfoot"><span class="meta">vision.askakshay.com</span><span class="go">Open <span>↗</span></span></div>
+        </a>
+        <a class="card lab-card rv" href="https://alpha.askakshay.com" target="_blank" rel="noopener">
+          <div class="card-tag">02 · Product link</div>
+          <h3>Alpha</h3>
+          <p>Nightly research on Indian stocks: nearly a thousand NSE companies scored 0–100, with breadth, sectors and movers on one desk. Educational, not advice.</p>
+          <div class="cfoot"><span class="meta">alpha.askakshay.com</span><span class="go">Open <span>↗</span></span></div>
+        </a>
+      </div>
+      <p class="muted-note">Product details and availability can change. Inspect the destination and its methodology before relying on a claim.</p>
+    </section>
+
+    <section class="lab-section" id="collaborate" aria-labelledby="collaborate-title">
+      <div class="section-label"><span>04 /</span> Collaboration formats</div>
+      <h2 id="collaborate-title">Useful collaboration starts with a real problem.</h2>
+      <p class="section-copy">For teams, creators and products that serve finance operators, founders or AI builders.</p>
+      <div class="format-grid">
+        <article class="card lab-card rv"><div class="card-tag">Educational integrations</div><h3>Show the work.</h3><p>Build an honest educational walkthrough around a finance, business or AI workflow that people can use.</p></article>
+        <article class="card lab-card rv"><div class="card-tag">Workshops and research</div><h3>Make the decision visible.</h3><p>Turn a messy operating question into a shared model, a clear brief or a teachable case.</p></article>
+        <article class="card lab-card rv"><div class="card-tag">Guest sessions</div><h3>Bring a sharper frame.</h3><p>Contribute a practical finance or operator perspective to a team, community, podcast or working session.</p></article>
+      </div>
+      <p class="lab-note">Propose one shared question and a defined format. Agree on fact-checking, attribution, usage rights and commercial disclosure before publication. No existing partnership or sponsorship is implied.</p>
+    </section>
+
+    <section class="lab-section" id="services" aria-labelledby="services-title">
+      <div class="section-label"><span>05 /</span> Services bridge</div>
+      <div class="bridge rv">
+        <div>
+          <h3 id="services-title">Need this reasoning applied to your business?</h3>
+          <p>Business case reviews, financial modelling, FP&amp;A, dashboards and automation. Start with the decision, approved inputs and expected deliverable. Scope, timing and privacy requirements are agreed before work begins.</p>
+        </div>
+        <a class="btn" href="https://wa.me/919836665840?text=Hi%20Akshay%2C%20I%27d%20like%20to%20discuss%20an%20engagement" target="_blank" rel="noopener">Discuss a brief ↗</a>
+      </div>
+    </section>
+
+    <section class="lab-section" id="contact" aria-labelledby="contact-title">
+      <div class="section-label"><span>06 /</span> Newsletter and contact</div>
+      <div class="bridge rv">
+        <div>
+          <h3 id="contact-title">Keep the line open.</h3>
+          <p>Read Margin Notes for a weekly case, framework, chart and tool. Or send a concrete question and start a conversation.</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+           <a class="btn" href="https://marginnotes.beehiiv.com/subscribe" target="_blank" rel="noopener">Open Margin Notes signup ↗</a>
+          <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;to=ca.akkothari@gmail.com" target="_blank" rel="noopener">Send email ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="fbot">
+    <div>© <span id="yr">2026</span> Akshay K Kothari · CA</div>
+    <div><a href="index.html">Home</a> · <a href="essays.html">Essays</a> · <a href="cases.html">Cases</a> · <a href="index.html#contact">Contact</a></div>
+  </div>
+</footer>
+<script src="assets/hub.js?v=20260802b"></script>
+<script type="module" src="assets/decision-tools.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Instagram companion pages. Reuse hub typography and colour tokens. */
+.decision-surface { --warning:#FF9B61; --muted:#ADB4BF; --dim:#ADB4BF; }
+[data-theme="light"] .decision-surface {
+  --bg:#FBFBF9; --bg2:#F4F4F1; --surface:#FFF; --surface2:#F7F7F4;
+  --text:#111316; --muted:#505762; --dim:#505762; --line:rgba(10,12,14,.15);
+  --line2:rgba(10,12,14,.28); --lime:#426600; --lime-soft:rgba(95,138,0,.08);
+  --lime-line:rgba(95,138,0,.32); --warning:#A64000;
+}
+.decision-surface .topbar,.decision-surface .lab-nav { background:color-mix(in srgb,var(--bg) 94%,transparent); }
+.lab-header-actions { display:flex; align-items:center; gap:18px; }
+.theme-switch { border:1px solid var(--line2); background:var(--surface); color:var(--muted); border-radius:999px; padding:7px 11px; cursor:pointer; font:10px var(--mono); letter-spacing:1px; text-transform:uppercase; }
+.theme-switch:hover { color:var(--lime); border-color:var(--lime); }
+.decision-surface .rv { opacity:1; transform:none; }
+.decision-surface .skip { position:absolute; left:-9999px; top:8px; z-index:1001; background:var(--lime); color:var(--bg); padding:12px; }
+.decision-surface .skip:focus { left:12px; }
+.decision-surface main { scroll-margin-top:120px; }
+.decision-surface section[id] { scroll-margin-top:120px; }
+.lab-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.lab-tag { display:block; font:11px var(--mono); letter-spacing:1.5px; text-transform:uppercase; color:var(--lime); margin-bottom:14px; }
+.lab-kicker { font:11px var(--mono); color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin:18px 0; }
+.lab-intro { display:grid; grid-template-columns:1.2fr 1fr; gap:30px; align-items:start; }
+.lab-intro h2 { font-size:clamp(28px,4.5vw,48px); line-height:1.08; letter-spacing:-1.2px; }
+.lab-number { border:1px solid var(--line2); border-left:3px solid var(--lime); padding:28px; background:var(--surface); }
+.lab-number strong { display:block; font:700 clamp(32px,5vw,58px) var(--mono); letter-spacing:-2px; color:var(--lime); }
+.lab-number p { color:var(--muted); margin-top:12px; }
+.lab-number .alarm { color:var(--warning); }
+.lesson-grid,.home-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:28px; }
+.lesson-card { border:1px solid var(--line2); background:var(--surface); padding:26px; display:flex; flex-direction:column; border-radius:4px; min-width:0; }
+.lesson-card:hover { border-color:var(--lime); }
+.lesson-card h3 { font-size:24px; line-height:1.15; letter-spacing:-.7px; margin-bottom:14px; }
+.lesson-card p { color:var(--muted); margin-bottom:24px; }
+.lesson-card .go { margin-top:auto; padding-top:18px; border-top:1px solid var(--line); }
+.lesson-card .lesson-value { font:700 clamp(26px,3vw,40px) var(--mono); color:var(--lime); margin:8px 0 18px; }
+.lab-note { color:var(--muted); font-size:14px; margin-top:18px; max-width:76ch; }
+.lesson-block { padding:44px 0; border-top:1px solid var(--line); }
+.lesson-block h2 { font-size:clamp(25px,3.5vw,36px); line-height:1.12; letter-spacing:-.8px; margin-bottom:18px; }
+.lesson-block h3 { font-size:20px; margin:22px 0 12px; }
+.lesson-block p { margin:12px 0; max-width:76ch; }
+.lesson-block ul,.lesson-block ol { padding-left:22px; max-width:76ch; }
+.lesson-block li { margin:12px 0; }
+.lesson-block .claim-note { border-left:3px solid var(--warning); background:var(--surface); padding:18px 22px; }
+.lesson-block a:not(.btn) { color:var(--lime); text-decoration:underline; text-underline-offset:4px; }
+.experiment { border:1px solid var(--line2); background:var(--surface); padding:clamp(20px,3vw,32px); margin-top:28px; }
+.experiment label { display:block; font-size:14px; font-weight:500; margin-bottom:8px; }
+.experiment input { width:100%; padding:13px; background:var(--bg); color:var(--text); border:1px solid var(--line2); border-radius:3px; font:16px var(--mono); }
+.experiment .lesson-table input { min-width:120px; padding:9px; font-size:14px; }
+.experiment input:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+.experiment .fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:20px 0; }
+.experiment button { cursor:pointer; border:0; font:700 12px var(--mono); padding:15px 20px; background:var(--lime); color:var(--bg); border-radius:3px; }
+.experiment button.secondary { background:none; color:var(--text); border:1px solid var(--line2); }
+.experiment .form-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.tool-error { color:var(--warning); margin-top:16px; }
+.tool-error:empty { margin:0; }
+.result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:24px; }
+.result-cell { border-top:1px solid var(--line2); padding-top:14px; }
+.result-cell dt { color:var(--muted); font-size:13px; }
+.result-cell dd { font:700 clamp(20px,3vw,32px) var(--mono); color:var(--lime); margin-top:8px; overflow-wrap:anywhere; }
+.result-cell .negative { color:var(--warning); }
+.tool-status { margin-top:18px; line-height:1.7; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.table-scroll { overflow-x:auto; margin:24px 0; }
+.lesson-table { width:100%; border-collapse:collapse; text-align:left; font-size:15px; }
+.lesson-table caption { text-align:left; color:var(--muted); font-size:14px; padding-bottom:12px; }
+.lesson-table th,.lesson-table td { padding:14px 12px; border-bottom:1px solid var(--line2); }
+.lesson-table th { font:11px var(--mono); text-transform:uppercase; letter-spacing:.7px; background:var(--surface); }
+.lesson-table td:not(:first-child) { font-family:var(--mono); }
+.lesson-table tfoot { font-weight:700; }
+.prompt-card { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--surface); border:1px solid var(--line2); padding:22px; font:13px/1.8 var(--mono); }
+.lesson-nav { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:24px 0; border-top:1px solid var(--line); }
+.lesson-nav a { color:var(--lime); }
+.home-start .kicker { margin-bottom:14px; }
+.home-start .lesson-card .lab-tag { color:var(--lime); }
+.home-start .lesson-card p { color:var(--muted); }
+.home-start .lab-note { color:var(--muted); }
+@media(max-width:760px) { .lab-intro,.lesson-grid,.home-paths { grid-template-columns:1fr; } }
+@media(max-width:600px) { .experiment .fields,.result-grid { grid-template-columns:1fr; } .decision-surface .btn { white-space:normal; text-align:center; } .lesson-table th,.lesson-table td { padding:12px 8px; } }
+@media(prefers-reduced-motion:reduce) { .decision-surface * { scroll-behavior:auto; animation:none!important; transition:none!important; } }
+@media print { .decision-surface .topbar,.decision-surface .lab-nav,.grain,.progress,.form-actions { display:none; } .decision-surface { --text:#111; --bg:#fff; --surface:#fff; --muted:#444; --lime:#365400; --warning:#903400; } .lesson-block,.experiment { break-inside:avoid; } }

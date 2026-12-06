@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit is not cash — One Number | Ask Akshay</title>
+<meta name="description" content="One hypothetical credit sale. A 400 gross profit and a minus 600 cash movement. Try the collection model and download the worked example.">
+<link rel="canonical" href="https://askakshay.com/profit-vs-cash.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Profit is not cash — Ask Akshay">
+<meta property="og:description" content="Change the collection. Watch the cash gap. An original worked example with clear assumptions.">
+<meta property="og:url" content="https://askakshay.com/profit-vs-cash.html">
+<meta property="og:image" content="https://askakshay.com/assets/og.png">
+<meta property="og:image:alt" content="Ask Akshay — Finance explained. AI applied.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/decision-lab.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){}</script>
+</head>
+<body class="decision-surface">
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="grain" aria-hidden="true"></div><div class="progress" id="prog" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="index.html" aria-label="Ask Akshay home">[ask<b>akshay</b>]</a><div class="lab-header-actions"><a class="back" href="decision-lab.html#instagram">Decision Lab</a><button class="theme-switch" data-theme-switch type="button" aria-label="Switch to light theme">Light</button></div></div></header>
+<div class="wrap">
+<main id="main">
+  <header class="head">
+    <div class="eyebrow">Finance / One Number · 01</div>
+    <h1>You made a profit.<br><em>Where is the cash?</em></h1>
+    <p class="lead">A 1,000 sale. A 600 direct cost. A 400 gross profit. If the invoice is unpaid and the cost is paid, cash has moved in the opposite direction.</p>
+    <p class="lab-kicker">By Akshay K Kothari · Original hypothetical example · 7 October 2026</p>
+    <div class="lab-actions"><a class="btn" href="#try">Try the collection →</a><a class="btn ghost" href="assets/cash-gap-example.csv" download>Download example CSV ↓</a></div>
+  </header>
+  <section class="lesson-block" aria-labelledby="mechanism-title">
+    <span class="lab-tag">01 / The mechanism</span>
+    <h2 id="mechanism-title">Same sale. Three different numbers.</h2>
+    <div class="result-grid">
+      <dl class="result-cell"><dt>Gross profit recognized</dt><dd>+400</dd></dl>
+      <dl class="result-cell"><dt>Cash movement so far</dt><dd class="negative">−600</dd></dl>
+      <dl class="result-cell"><dt>Invoice outstanding</dt><dd>1,000</dd></dl>
+    </div>
+    <p>The math: gross profit = sale − direct cost. Cash movement = cash collected − cost paid. Receivable = sale − cash collected.</p>
+    <p>Collection turns a receivable into cash. It does not create the same revenue twice. The timing matters when wages, suppliers and other payments cannot wait.</p>
+    <p class="claim-note"><strong>Assumptions first.</strong> Revenue has been earned. The direct cost is recognized and paid immediately. All amounts use the same currency unit. Taxes, overhead, credit losses, inventory timing, financing and advances are excluded. Gross profit is not net profit or your bank balance.</p>
+  </section>
+  <section class="lesson-block" id="try" aria-labelledby="try-title">
+    <span class="lab-tag">02 / Change one assumption</span>
+    <h2 id="try-title">Collect 300. What changes?</h2>
+    <p>Gross profit remains 400. Cash movement becomes −300. The outstanding invoice falls to 700. If you collect the full 1,000, cash movement becomes +400.</p>
+    <form class="experiment" data-calculator="cash" hidden novalidate>
+      <p>Educational collection model. Inputs stay in this browser tab. Nothing is uploaded or saved.</p>
+      <div class="fields">
+        <div><label for="cash-sale">Earned sale (currency units)</label><input id="cash-sale" name="sale" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="1000" required></div>
+        <div><label for="cash-cost">Direct cost paid now</label><input id="cash-cost" name="cost" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="600" required></div>
+        <div><label for="cash-collected">Cash collected so far</label><input id="cash-collected" name="collected" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="0" required></div>
+      </div>
+      <div class="form-actions"><button type="submit">Calculate the gap →</button><button class="secondary" type="button" data-reset-example>Reset example</button></div>
+      <p class="tool-error" role="alert" data-tool-error></p>
+      <div class="result-grid"><dl class="result-cell"><dt>Gross profit</dt><dd data-result="profit">—</dd></dl><dl class="result-cell"><dt>Cash movement</dt><dd data-result="cash">—</dd></dl><dl class="result-cell"><dt>Outstanding invoice</dt><dd data-result="receivable">—</dd></dl></div>
+      <p class="tool-status" role="status" aria-live="polite" data-tool-status></p>
+    </form>
+    <noscript><p class="claim-note">The interactive model needs JavaScript. The worked examples above and downloadable CSV remain available.</p></noscript>
+  </section>
+  <section class="lesson-block" aria-labelledby="use-title">
+    <span class="lab-tag">03 / Use the lesson</span>
+    <h2 id="use-title">Put collection dates beside the forecast.</h2>
+    <ol><li>Start with a hypothetical transaction you can explain.</li><li>State when revenue is recognized and when cash arrives.</li><li>State which costs are paid before collection.</li><li>Review the lowest cash point, not just the accounting result.</li></ol>
+    <p>This simplified bridge is not a full cash-flow statement. Real accounting treatment depends on the transaction and applicable standards. Do not upload confidential invoices to try the idea.</p>
+    <div class="lab-actions"><a class="btn" href="cashflow.html">Explore the cash-flow tracker →</a><a class="btn ghost" href="contribution-and-break-even.html">Next: contribution →</a></div>
+  </section>
+  <section class="lesson-block" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources and boundaries</h2>
+    <p>The example, equations and CSV are original educational material. No company or client data is used. For the formal revenue-recognition framework, see the <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/" target="_blank" rel="noopener">IFRS 15 overview</a>; it is not a source for this hypothetical transaction's numbers.</p>
+    <p>Apply an accounting policy only after checking your actual facts and jurisdiction. This page teaches a mechanism, not a prescribed investment action.</p>
+  </section>
+  <nav class="lesson-nav" aria-label="More lessons"><a href="decision-lab.html#instagram">← Back to all starting lessons</a><a href="ai-reporting-workflow.html">AI for operators →</a></nav>
+</main></div>
+<footer><div class="fbot"><span>© <span id="yr">2026</span> Ask Akshay</span><span><a href="index.html#contact">Work with me</a> · <a href="site-privacy.html">Privacy</a> · <a href="site-terms.html">Terms</a></span></div></footer>
+<script src="assets/hub.js?v=20260802b"></script><script type="module" src="assets/decision-tools.mjs"></script>
+</body></html>
