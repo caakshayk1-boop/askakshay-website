@@ -1,0 +1,4 @@
+scenario,sale,direct_cost_paid,cash_collected,gross_profit,cash_movement,receivable,assumptions
+Hypothetical credit sale,1000,600,0,400,-600,1000,Revenue earned; direct cost recognized and paid now; no other costs
+Hypothetical partial collection,1000,600,300,400,-300,700,Same sale; only collection changes; no other costs
+Hypothetical full collection,1000,600,1000,400,400,0,Same sale; fully collected; no other costs

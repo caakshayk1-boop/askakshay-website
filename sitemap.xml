@@ -28,4 +28,8 @@
   <url><loc>https://askakshay.com/essay-001.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://askakshay.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://askakshay.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://askakshay.com/decision-lab.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://askakshay.com/profit-vs-cash.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://askakshay.com/contribution-and-break-even.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://askakshay.com/ai-reporting-workflow.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

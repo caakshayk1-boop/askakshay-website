@@ -1,0 +1,4 @@
+department,budget_expense,actual_expense,variance_actual_minus_budget,context
+Operations,3000,3300,300,Hypothetical; cause not supplied
+Marketing,2000,1800,-200,Hypothetical; cause not supplied
+Software,1000,1000,0,Hypothetical; cause not supplied
