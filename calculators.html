@@ -224,18 +224,26 @@ function show(id){
   document.querySelectorAll('.calc-btn')[btns.indexOf(id)].classList.add('active');
 }
 
+// Future value with a starting amount compounded n times a year and a
+// contribution m paid at the start of every month. Monthly contributions grow
+// at the effective monthly rate implied by the chosen compounding frequency,
+// so totals stay consistent with "TOTAL CONTRIBUTED" (P + m*12*years).
+function ciFV(P,m,r,n,years){
+  const lump=P*Math.pow(1+r/n,n*years);
+  const i=Math.pow(1+r/n,n/12)-1, months=12*years;
+  const contrib=i===0?m*months:m*((Math.pow(1+i,months)-1)/i)*(1+i);
+  return lump+contrib;
+}
 function calcCI(){
   const P=v('ci-p'),m=v('ci-m'),r=v('ci-r')/100,t=iv('ci-t'),n=parseInt(document.getElementById('ci-freq').value);
-  const rn=r/n;
-  let fv=P*Math.pow(1+rn,n*t)+m*((Math.pow(1+rn,n*t)-1)/rn)*(1+rn/12);
-  fv=Math.round(fv);
+  let fv=Math.round(ciFV(P,m,r,n,t));
   const totalContrib=Math.round(P+m*12*t),interest=fv-totalContrib,multiple=fv/Math.max(totalContrib,1);
   document.getElementById('ci-result').innerHTML=`
     <div class="res-main"><div><div class="res-val">${fmt(fv)}</div><div class="res-lbl">Future value after ${t} years</div></div><span class="res-tag">${multiple.toFixed(1)}× money</span></div>
     <div class="stats"><div class="stat"><div class="stat-lbl">TOTAL CONTRIBUTED</div><div class="stat-val">${fmt(totalContrib)}</div></div><div class="stat"><div class="stat-lbl">INTEREST EARNED</div><div class="stat-val good">${fmt(interest)}</div></div></div>
     <div class="insight">At <span>${v('ci-r')}% p.a.</span>, interest accounts for <span>${Math.round(interest/fv*100)}%</span> of your final balance — the remaining <span>${Math.round(totalContrib/fv*100)}%</span> is what you put in.</div>`;
   const labels=[],princ=[],intArr=[];
-  for(let yr=0;yr<=t;yr++){let fvy=P*Math.pow(1+rn,n*yr)+m*((Math.pow(1+rn,n*yr)-1)/rn)*(1+rn/12);const tc2=P+m*12*yr;labels.push(yr===0?'Now':`Yr ${yr}`);princ.push(Math.round(tc2));intArr.push(Math.round(Math.max(0,fvy-tc2)))}
+  for(let yr=0;yr<=t;yr++){let fvy=ciFV(P,m,r,n,yr);const tc2=P+m*12*yr;labels.push(yr===0?'Now':`Yr ${yr}`);princ.push(Math.round(tc2));intArr.push(Math.round(Math.max(0,fvy-tc2)))}
   mkChart('ci-chart',{type:'bar',data:{labels,datasets:[{label:'Contributions',data:princ,backgroundColor:'rgba(232,103,58,0.5)'},{label:'Interest',data:intArr,backgroundColor:'rgba(63,185,80,0.5)'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},maxTicksLimit:8}},y:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'RM '+(n/1000).toFixed(0)+'k':'RM '+n}}},plugins:{legend:{display:false}}}})
 }
 

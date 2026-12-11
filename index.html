@@ -1432,7 +1432,6 @@ document.querySelectorAll('.cpane input').forEach(function(inp){
 });
 
 /* ═══════════════ NEWSLETTER ═══════════════ */
-var PUB = 'pub_f0772f91-6a07-4185-bf0b-e1637abe0abf';
 $('nlForm').addEventListener('submit', function(ev){
   ev.preventDefault();
   var email = $('nlEmail').value.trim(), btn = $('nlBtn'), msg = $('nlMsg');
@@ -1440,26 +1439,17 @@ $('nlForm').addEventListener('submit', function(ev){
     msg.className = 'nlmsg err'; msg.textContent = '✕ That email doesn\'t look right.';
     return;
   }
-  btn.disabled = true; btn.textContent = 'Subscribing…'; msg.textContent = '';
-  fetch('https://api.beehiiv.com/v2/publications/' + PUB + '/subscriptions', {
-    method: 'POST',
-    headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({email: email, reactivate_existing: true, send_welcome_email: true})
-  }).then(function(r){
-    if (r.ok){
-      msg.className = 'nlmsg ok';
-      msg.textContent = '✓ Subscribed — check your inbox to confirm.';
-      $('nlEmail').value = '';
-    } else { throw new Error('http ' + r.status); }
-  }).catch(function(){
-    // The public beehiiv endpoint rejects unauthenticated browser posts, so the
-    // hosted page is the real subscribe path — not a rare fallback.
-    window.open('https://marginnotes.beehiiv.com/subscribe?email=' + encodeURIComponent(email), '_blank', 'noopener');
-    msg.className = 'nlmsg ok';
-    msg.textContent = '✓ Opening the subscription page…';
-  }).then(function(){
-    btn.disabled = false; btn.textContent = 'Subscribe →';
-  });
+  // beehiiv's API needs a secret key, so a browser can't subscribe anyone
+  // directly. Send the visitor to beehiiv's own subscribe page instead. The
+  // tab opens inside the submit handler, so browsers don't block it as a popup;
+  // if one still does, the same tab goes there.
+  var url = 'https://marginnotes.beehiiv.com/subscribe?email=' + encodeURIComponent(email);
+  var w = window.open(url, '_blank');
+  if (!w) { window.location.href = url; return; }
+  w.opener = null;
+  msg.className = 'nlmsg ok';
+  msg.textContent = '✓ Finish on the Margin Notes page that just opened.';
+  $('nlEmail').value = '';
 });
 
 /* ═══════════════ CONTACT CARD → PNG ═══════════════ */
