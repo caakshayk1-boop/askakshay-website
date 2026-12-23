@@ -23,7 +23,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .tool-body{max-width:700px;margin:0 auto;padding:0 1.5rem 4rem}
 .tabs{display:flex;margin-bottom:1.5rem;border:0.5px solid var(--brd);border-radius:6px;overflow:hidden}
 .tab{flex:1;padding:9px 0;font-size:11px;font-weight:500;text-align:center;cursor:pointer;background:transparent;border:none;color:var(--t2);letter-spacing:.06em;font-family:'IBM Plex Mono',monospace;transition:all .15s}
-.tab.active{background:var(--o);color:#fff}
+.tab.active{background:var(--o);color:#08090A}
 .section{background:var(--s1);border:0.5px solid var(--brd);border-radius:6px;padding:1.25rem;margin-bottom:10px}
 .sec-lbl{font-size:10px;letter-spacing:.1em;color:var(--t2);margin-bottom:.85rem}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -42,7 +42,7 @@ input[type=range]{flex:1;accent-color:var(--o);cursor:pointer}
 .sv{font-size:12px;font-weight:500;min-width:38px;text-align:right}
 .btn{padding:10px 16px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--brd);background:transparent;color:var(--t1);letter-spacing:.04em;width:100%;font-family:'IBM Plex Mono',monospace;transition:all .15s}
 .btn:hover{border-color:var(--t2)}
-.btn.primary{background:var(--o);border-color:var(--o);color:#fff}
+.btn.primary{background:var(--o);border-color:var(--o);color:#08090A}
 .btn.primary:hover{opacity:.9}
 .verdict{border:0.5px solid var(--brd);border-radius:6px;padding:1.5rem;margin-bottom:10px;background:var(--s1)}
 .v-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
@@ -93,8 +93,8 @@ footer a:hover{color:var(--t2)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/retheme.css?v=20260802b">
-<link rel="stylesheet" href="assets/system.css?v=20261026">
+<link rel="stylesheet" href="assets/retheme.css?v=20261223">
+<link rel="stylesheet" href="assets/system.css?v=20261223">
 </head>
 <body>
 <div class="ak-prog" aria-hidden="true"></div>
@@ -134,38 +134,38 @@ footer a:hover{color:var(--t2)}
     <div class="section">
       <div class="sec-lbl">BUSINESS MODEL</div>
       <div class="row2">
-        <div class="field"><label>Model type</label><select id="bModel" onchange="calc()"><option value="saas">SaaS / subscription</option><option value="product">Physical product</option><option value="marketplace">Marketplace</option><option value="service">Agency / service</option><option value="media">Media / ads</option></select></div>
-        <div class="field"><label>Currency</label><select id="currency" onchange="calc()"><option value="USD" selected>USD</option><option value="SGD">SGD</option><option value="RM">RM</option><option value="INR">INR</option></select></div>
+        <div class="field"><label for="bModel">Model type</label><select id="bModel" onchange="calc()"><option value="saas">SaaS / subscription</option><option value="product">Physical product</option><option value="marketplace">Marketplace</option><option value="service">Agency / service</option><option value="media">Media / ads</option></select></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" onchange="calc()"><option value="USD" selected>USD</option><option value="SGD">SGD</option><option value="RM">RM</option><option value="INR">INR</option></select></div>
       </div>
     </div>
     <div class="section">
       <div class="sec-lbl">REVENUE</div>
       <div class="row2">
-        <div class="field"><label>Avg price per unit / mo</label><div class="iw"><span class="ipre" id="cur-pre">USD</span><input type="number" id="price" value="99" min="0" oninput="calc()"></div></div>
-        <div class="field"><label>Customers at launch</label><div class="iw"><input type="number" id="custStart" value="10" min="0" oninput="calc()"></div></div>
+        <div class="field"><label for="price">Avg price per unit / mo</label><div class="iw"><span class="ipre" id="cur-pre">USD</span><input type="number" id="price" value="99" min="0" oninput="calc()"></div></div>
+        <div class="field"><label for="custStart">Customers at launch</label><div class="iw"><input type="number" id="custStart" value="10" min="0" oninput="calc()"></div></div>
       </div>
-      <div class="field"><label>Monthly customer growth rate</label><div class="sl-row"><input type="range" min="0" max="50" step="1" value="10" id="growthRate" oninput="syncSl('growthRate','grOut','%');calc()"><span class="sv" id="grOut">10%</span></div></div>
-      <div class="field"><label>Monthly churn rate</label><div class="sl-row"><input type="range" min="0" max="30" step="1" value="5" id="churnRate" oninput="syncSl('churnRate','chOut','%');calc()"><span class="sv" id="chOut">5%</span></div></div>
+      <div class="field"><label for="growthRate">Monthly customer growth rate</label><div class="sl-row"><input type="range" min="0" max="50" step="1" value="10" id="growthRate" oninput="syncSl('growthRate','grOut','%');calc()"><span class="sv" id="grOut">10%</span></div></div>
+      <div class="field"><label for="churnRate">Monthly churn rate</label><div class="sl-row"><input type="range" min="0" max="30" step="1" value="5" id="churnRate" oninput="syncSl('churnRate','chOut','%');calc()"><span class="sv" id="chOut">5%</span></div></div>
     </div>
     <div class="section">
       <div class="sec-lbl">UNIT ECONOMICS</div>
       <div class="row2">
-        <div class="field"><label>Cost to acquire 1 customer (CAC)</label><div class="iw"><span class="ipre" id="cur-cac">USD</span><input type="number" id="cac" value="200" min="0" oninput="calc()"></div></div>
-        <div class="field"><label>Gross margin</label><div class="sl-row" style="margin-top:4px"><input type="range" min="0" max="100" step="1" value="70" id="margin" oninput="syncSl('margin','marOut','%');calc()"><span class="sv" id="marOut">70%</span></div></div>
+        <div class="field"><label for="cac">Cost to acquire 1 customer (CAC)</label><div class="iw"><span class="ipre" id="cur-cac">USD</span><input type="number" id="cac" value="200" min="0" oninput="calc()"></div></div>
+        <div class="field"><label for="margin">Gross margin</label><div class="sl-row" style="margin-top:4px"><input type="range" min="0" max="100" step="1" value="70" id="margin" oninput="syncSl('margin','marOut','%');calc()"><span class="sv" id="marOut">70%</span></div></div>
       </div>
     </div>
     <div class="section">
       <div class="sec-lbl">COSTS</div>
       <div class="row2">
-        <div class="field"><label>Monthly fixed costs</label><div class="iw"><span class="ipre" id="cur-fix">USD</span><input type="number" id="fixedCost" value="3000" min="0" oninput="calc()"></div></div>
-        <div class="field"><label>Starting capital / runway</label><div class="iw"><span class="ipre" id="cur-cap">USD</span><input type="number" id="capital" value="50000" min="0" oninput="calc()"></div></div>
+        <div class="field"><label for="fixedCost">Monthly fixed costs</label><div class="iw"><span class="ipre" id="cur-fix">USD</span><input type="number" id="fixedCost" value="3000" min="0" oninput="calc()"></div></div>
+        <div class="field"><label for="capital">Starting capital / runway</label><div class="iw"><span class="ipre" id="cur-cap">USD</span><input type="number" id="capital" value="50000" min="0" oninput="calc()"></div></div>
       </div>
     </div>
     <div class="section">
       <div class="sec-lbl">QUALITATIVE FACTORS</div>
-      <div class="field"><label>Market size</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="mktSize" oninput="syncSl('mktSize','msOut');calc()"><span class="sv" id="msOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>Tiny niche</span><span>Small</span><span>Medium</span><span>Large</span><span>Massive</span></div></div>
-      <div class="field"><label>Competition intensity</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="compInt" oninput="syncSl('compInt','ciOut');calc()"><span class="sv" id="ciOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>None</span><span>Low</span><span>Moderate</span><span>High</span><span>Brutal</span></div></div>
-      <div class="field"><label>Founder / team fit</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="teamFit" oninput="syncSl('teamFit','tfOut');calc()"><span class="sv" id="tfOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>No fit</span><span>Some</span><span>Good</span><span>Strong</span><span>Exceptional</span></div></div>
+      <div class="field"><label for="mktSize">Market size</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="mktSize" oninput="syncSl('mktSize','msOut');calc()"><span class="sv" id="msOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>Tiny niche</span><span>Small</span><span>Medium</span><span>Large</span><span>Massive</span></div></div>
+      <div class="field"><label for="compInt">Competition intensity</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="compInt" oninput="syncSl('compInt','ciOut');calc()"><span class="sv" id="ciOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>None</span><span>Low</span><span>Moderate</span><span>High</span><span>Brutal</span></div></div>
+      <div class="field"><label for="teamFit">Founder / team fit</label><div class="sl-row"><input type="range" min="0" max="4" step="1" value="2" id="teamFit" oninput="syncSl('teamFit','tfOut');calc()"><span class="sv" id="tfOut">2</span></div><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:2px"><span>No fit</span><span>Some</span><span>Good</span><span>Strong</span><span>Exceptional</span></div></div>
     </div>
     <button class="btn primary" onclick="go('verdict')">Calculate viability ↗</button>
   </div>
@@ -196,6 +196,8 @@ function syncSl(id,outId,suf){document.getElementById(outId).textContent=documen
 function v(id){return parseFloat(document.getElementById(id).value)||0}
 function iv(id){return parseInt(document.getElementById(id).value)||0}
 function fmt(n){const c=document.getElementById('currency').value;return c+' '+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}
+
+function money(n){return(Math.round(n)<0?'−':'')+fmt(n)}
 
 function getInputs(){
   const cur=document.getElementById('currency').value;
@@ -249,7 +251,7 @@ function getSignals(inp,res,proj){
   else sigs.push({t:`${(inp.margin*100).toFixed(0)}% gross margin — low; cost structure needs work.`,c:'#f85149'});
   if(res.runwayMonths<0)sigs.push({t:'Capital lasts beyond 12 months at current trajectory.',c:'#3fb950'});
   else if(res.runwayMonths>=6)sigs.push({t:`Cash runway of ~${res.runwayMonths} months — plan fundraise now.`,c:'#E8673A'});
-  else sigs.push({t:`Cash runs out around month ${res.runwayMonths} — critical.`,c:'#f85149'});
+  else sigs.push({t:`Cash runs out in month ${res.runwayMonths+1} — critical.`,c:'#f85149'});
   return sigs
 }
 
@@ -260,17 +262,17 @@ function buildVerdictHTML(inp,res,proj){
   const scoreColor=total>=65?'#3fb950':total>=40?'#E8673A':'#f85149';
   const circ=Math.PI*2*40;
   const be=proj.findIndex(m=>m.netProfit>=0),ltvCac=res.ltvCac;
-  const payback=inp.cac>0&&inp.price>0?Math.ceil(inp.cac/(inp.price*inp.margin)):0;
+  const payback=inp.cac>0?Math.ceil(inp.cac/(inp.price*inp.margin)):0;
   const dimRows=[{lbl:'Unit econ',val:res.scores.unitEcon},{lbl:'Growth',val:res.scores.growth},{lbl:'Margins',val:res.scores.margins},{lbl:'Runway',val:res.scores.runway},{lbl:'Market',val:res.scores.market},{lbl:'Team fit',val:res.scores.team}].map(d=>{const c=d.val>=65?'#3fb950':d.val>=40?'#E8673A':'#f85149';return`<div class="dbar-row"><div class="db-lbl">${d.lbl}</div><div class="db-track"><div class="db-fill" style="width:${d.val}%;background:${c}"></div></div><div class="db-val" style="color:${c}">${d.val}</div></div>`}).join('');
   return`<div class="v-top"><div><div class="v-name">${document.getElementById('bModel').options[document.getElementById('bModel').selectedIndex].text}</div></div><span class="v-badge ${cls}">${label}</span></div>
     <div class="score-arc"><div class="arc-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="#21262d" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="40" stroke="${scoreColor}" stroke-width="8" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-total/100)}" stroke-linecap="round"/></svg><div class="arc-center"><div class="arc-big" style="color:${scoreColor}">${total}</div><div class="arc-sub">/ 100</div></div></div></div>
-    <div class="metrics2"><div class="met"><div class="met-lbl">LTV : CAC</div><div class="met-val ${ltvCac>=3?'good':ltvCac>=1?'warn':'bad'}">${ltvCac.toFixed(1)}x</div></div><div class="met"><div class="met-lbl">PAYBACK PERIOD</div><div class="met-val ${payback<=12?'good':payback<=24?'warn':'bad'}">${payback} mo</div></div><div class="met"><div class="met-lbl">BREAKEVEN</div><div class="met-val ${be>=0&&be<12?'good':'bad'}">${be>=0?'Mo '+(be+1):'12mo+'}</div></div><div class="met"><div class="met-lbl">MO 12 REVENUE</div><div class="met-val">${fmt(proj[11].rev)}</div></div></div>
+    <div class="metrics2"><div class="met"><div class="met-lbl">LTV : CAC</div><div class="met-val ${ltvCac>=3?'good':ltvCac>=1?'warn':'bad'}">${ltvCac.toFixed(1)}x</div></div><div class="met"><div class="met-lbl">PAYBACK PERIOD</div><div class="met-val ${payback<=12?'good':payback<=24?'warn':'bad'}">${Number.isFinite(payback)?payback+' mo':'Never'}</div></div><div class="met"><div class="met-lbl">BREAKEVEN</div><div class="met-val ${be>=0&&be<12?'good':'bad'}">${be>=0?'Mo '+(be+1):'12mo+'}</div></div><div class="met"><div class="met-lbl">MO 12 REVENUE</div><div class="met-val">${fmt(proj[11].rev)}</div></div></div>
     <div style="margin-bottom:1rem">${dimRows}</div>
     <div><div class="sig-lbl">KEY SIGNALS</div>${sigs.map(s=>`<div class="sig"><div class="sig-dot" style="background:${s.c}"></div><span>${s.t}</span></div>`).join('')}</div>`
 }
 
 function buildProjectionTable(proj){
-  const rows=proj.map(m=>{const pc=m.netProfit>=0?'#3fb950':'#f85149',cc=m.cash>=0?'#3fb950':'#f85149';return`<tr><td>Mo ${m.m}</td><td>${m.custs}</td><td>${fmt(m.rev)}</td><td style="color:${pc}">${m.netProfit>=0?'+':''}${fmt(m.netProfit)}</td><td style="color:${cc}">${fmt(m.cash)}</td></tr>`}).join('');
+  const rows=proj.map(m=>{const pc=m.netProfit>=0?'#3fb950':'#f85149',cc=m.cash>=0?'#3fb950':'#f85149';return`<tr><td>Mo ${m.m}</td><td>${m.custs}</td><td>${fmt(m.rev)}</td><td style="color:${pc}">${m.netProfit>0?'+':''}${money(m.netProfit)}</td><td style="color:${cc}">${money(m.cash)}</td></tr>`}).join('');
   document.getElementById('projTable').innerHTML=`<table><thead><tr><th style="text-align:left">Mo</th><th>Custs</th><th>Revenue</th><th>Net P/L</th><th>Cash</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 

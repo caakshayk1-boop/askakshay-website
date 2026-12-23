@@ -27,7 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 *{box-sizing:border-box}
 .tabs{display:flex;gap:0;margin-bottom:1.5rem;border:0.5px solid var(--brd);border-radius:6px;overflow:hidden}
 .tab{flex:1;padding:9px 0;font-size:11px;font-weight:500;text-align:center;cursor:pointer;background:transparent;border:none;color:var(--t2);letter-spacing:.06em;transition:all .15s;font-family:'IBM Plex Mono',monospace}
-.tab.active{background:var(--o);color:#fff}
+.tab.active{background:var(--o);color:#08090A}
 .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem}
 .met{background:var(--s1);border:0.5px solid var(--brd);border-radius:6px;padding:14px}
 .met-lbl{font-size:10px;color:var(--t2);letter-spacing:.08em;margin-bottom:5px}
@@ -43,7 +43,7 @@ input:focus,select:focus{outline:none;border-color:var(--o)}
 .btn-row{display:flex;gap:8px}
 .btn{padding:9px 16px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--brd);background:transparent;color:var(--t1);letter-spacing:.04em;flex:1;font-family:'IBM Plex Mono',monospace;transition:all .15s}
 .btn:hover{border-color:var(--t2)}
-.btn.primary{background:var(--o);border-color:var(--o);color:#fff}
+.btn.primary{background:var(--o);border-color:var(--o);color:#08090A}
 .btn.primary:hover{opacity:.9}
 .entry-list{max-height:300px;overflow-y:auto}
 .entry{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--brd);font-size:12px}
@@ -71,8 +71,8 @@ footer a:hover{color:var(--t2)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/retheme.css?v=20260802b">
-<link rel="stylesheet" href="assets/system.css?v=20261026">
+<link rel="stylesheet" href="assets/retheme.css?v=20261223">
+<link rel="stylesheet" href="assets/system.css?v=20261223">
 </head>
 <body>
 <div class="ak-prog" aria-hidden="true"></div>
@@ -114,12 +114,12 @@ footer a:hover{color:var(--t2)}
     <p class="sec-hdr">ADD ENTRY</p>
     <div class="form-section">
       <div class="form-row">
-        <div><label>TYPE</label><select id="etype"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-        <div><label>AMOUNT ($)</label><input type="number" id="eamt" placeholder="0.00" step="0.01" min="0"></div>
+        <div><label for="etype">TYPE</label><select id="etype"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+        <div><label for="eamt">AMOUNT ($)</label><input type="number" id="eamt" placeholder="0.00" step="0.01" min="0"></div>
       </div>
       <div class="form-row">
-        <div><label>DATE</label><input type="date" id="edate"></div>
-        <div><label>CATEGORY</label>
+        <div><label for="edate">DATE</label><input type="date" id="edate"></div>
+        <div><label for="ecat">CATEGORY</label>
           <select id="ecat">
             <option value="salary">Salary</option><option value="freelance">Freelance</option>
             <option value="investment">Investment</option><option value="rent">Rent</option>
@@ -129,7 +129,7 @@ footer a:hover{color:var(--t2)}
           </select>
         </div>
       </div>
-      <div class="form-full"><label>DESCRIPTION</label><input type="text" id="edesc" placeholder="e.g. Client payment — March retainer"></div>
+      <div class="form-full"><label for="edesc">DESCRIPTION</label><input type="text" id="edesc" placeholder="e.g. Client payment — March retainer"></div>
       <div class="btn-row">
         <button class="btn primary" onclick="addEntry()">+ Add entry</button>
         <button class="btn" onclick="setStartBalance()">Set opening balance</button>
@@ -192,7 +192,9 @@ let entries=JSON.parse(localStorage.getItem('aa_cf_entries')||'[]');
 let openingBalance=parseFloat(localStorage.getItem('aa_cf_opening')||'0');
 let chart;
 function save(){localStorage.setItem('aa_cf_entries',JSON.stringify(entries));localStorage.setItem('aa_cf_opening',String(openingBalance))}
-function today(){return new Date().toISOString().split('T')[0]}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')} // local date, not UTC
+function today(){return iso(new Date())}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 function setStartBalance(){const v=prompt('Enter your opening bank balance ($):');if(v&&!isNaN(parseFloat(v))){openingBalance=parseFloat(v);save();render()}}
 function addEntry(){
   const type=document.getElementById('etype').value,amt=parseFloat(document.getElementById('eamt').value),date=document.getElementById('edate').value,cat=document.getElementById('ecat').value,desc=document.getElementById('edesc').value.trim();
@@ -204,11 +206,11 @@ function addEntry(){
 }
 function deleteEntry(id){entries=entries.filter(e=>e.id!==id);save();render()}
 function clearAll(){if(confirm('Clear all entries?')){entries=[];save();render()}}
-function exportCSV(){const rows=[['Date','Type','Category','Description','Amount'],...entries.map(e=>[e.date,e.type,e.category,e.description,e.amount])];const csv=rows.map(r=>r.join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='cashflow_90days.csv';a.click()}
-function get90Days(){const dates=[];const start=new Date();start.setDate(start.getDate()-45);for(let i=0;i<90;i++){const d=new Date(start);d.setDate(d.getDate()+i);dates.push(d.toISOString().split('T')[0])}return dates}
-function buildChartData(){const dates=get90Days();let balance=openingBalance;const balances=[];dates.forEach(d=>{entries.filter(e=>e.date===d).forEach(e=>{balance+=e.type==='income'?e.amount:-e.amount});balances.push(parseFloat(balance.toFixed(2)))});return{dates,balances}}
+function exportCSV(){const rows=[['Date','Type','Category','Description','Amount'],...entries.map(e=>[e.date,e.type,e.category,e.description,e.amount])];const csv=rows.map(r=>r.map(c=>/[",\n]/.test(c)?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='cashflow_90days.csv';a.click()}
+function get90Days(){const dates=[];const start=new Date();start.setDate(start.getDate()-45);for(let i=0;i<90;i++){const d=new Date(start);d.setDate(d.getDate()+i);dates.push(iso(d))}return dates}
+function buildChartData(){const dates=get90Days();let balance=openingBalance+entries.filter(e=>e.date<dates[0]).reduce((s,e)=>s+(e.type==='income'?e.amount:-e.amount),0);const balances=[];dates.forEach(d=>{entries.filter(e=>e.date===d).forEach(e=>{balance+=e.type==='income'?e.amount:-e.amount});balances.push(parseFloat(balance.toFixed(2)))});return{dates,balances}}
 function renderMetrics(){
-  const now=today(),start=new Date();start.setDate(start.getDate()-90);const startStr=start.toISOString().split('T')[0];
+  const now=today(),start=new Date();start.setDate(start.getDate()-90);const startStr=iso(start);
   const rel=entries.filter(e=>e.date>=startStr&&e.date<=now);
   const totalIn=rel.filter(e=>e.type==='income').reduce((s,e)=>s+e.amount,0);
   const totalOut=rel.filter(e=>e.type==='expense').reduce((s,e)=>s+e.amount,0);
@@ -230,7 +232,7 @@ function renderChart(){
 function renderEntries(){
   const el=document.getElementById('entry-list');
   if(!entries.length){el.innerHTML='<div class="empty">No entries yet. Add income & expenses in the Planner tab.</div>';return}
-  el.innerHTML=[...entries].reverse().map(e=>`<div class="entry"><div class="entry-dot" style="background:${e.type==='income'?'#3fb950':'#f85149'}"></div><div class="entry-desc" title="${e.description}">${e.description}</div><div class="entry-cat">${e.date.slice(5)}</div><div class="entry-amt" style="color:${e.type==='income'?'#3fb950':'#f85149'}">${e.type==='income'?'+':'-'}$ ${e.amount.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</div><button class="entry-del" onclick="deleteEntry(${e.id})">×</button></div>`).join('')
+  el.innerHTML=[...entries].reverse().map(e=>`<div class="entry"><div class="entry-dot" style="background:${e.type==='income'?'#3fb950':'#f85149'}"></div><div class="entry-desc" title="${esc(e.description)}">${esc(e.description)}</div><div class="entry-cat">${e.date.slice(5)}</div><div class="entry-amt" style="color:${e.type==='income'?'#3fb950':'#f85149'}">${e.type==='income'?'+':'-'}$ ${e.amount.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}</div><button class="entry-del" onclick="deleteEntry(${e.id})">×</button></div>`).join('')
 }
 function render(){renderMetrics();renderChart();renderEntries()}
 function switchTab(t){

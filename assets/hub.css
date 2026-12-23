@@ -3,7 +3,7 @@
   --bg:#08090A; --bg2:#0B0C0E; --surface:#121316; --surface2:#17181C;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
   --lime:#B8EF43; --lime-soft:rgba(184,239,67,.12); --lime-line:rgba(184,239,67,.3);
-  --text:#F0F0F0; --muted:#8A9099; --dim:#5A6068;
+  --text:#F0F0F0; --muted:#8A9099; --dim:#8A9199;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace;
   --sans:'Fira Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);

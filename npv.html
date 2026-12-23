@@ -39,7 +39,7 @@ input[type=range]{flex:1;accent-color:var(--o);cursor:pointer}
 .sv{font-size:12px;font-weight:500;min-width:38px;text-align:right}
 .btn{padding:9px 16px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--brd);background:transparent;color:var(--t1);letter-spacing:.04em;font-family:'IBM Plex Mono',monospace;transition:all .15s}
 .btn:hover{border-color:var(--t2)}
-.btn.primary{background:var(--o);border-color:var(--o);color:#fff;width:100%}
+.btn.primary{background:var(--o);border-color:var(--o);color:#08090A;width:100%}
 .btn.primary:hover{opacity:.9}
 .btn.sm{padding:6px 12px;font-size:11px}
 .cashflow-rows{margin-bottom:10px}
@@ -84,8 +84,8 @@ footer a:hover{color:var(--t2)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/retheme.css?v=20260802b">
-<link rel="stylesheet" href="assets/system.css?v=20261026">
+<link rel="stylesheet" href="assets/retheme.css?v=20261223">
+<link rel="stylesheet" href="assets/system.css?v=20261223">
 </head>
 <body>
 <div class="ak-prog" aria-hidden="true"></div>
@@ -119,14 +119,14 @@ footer a:hover{color:var(--t2)}
   <div class="section">
     <div class="sec-lbl">DISCOUNT RATE & INITIAL INVESTMENT</div>
     <div class="row2">
-      <div class="field"><label>Initial investment (Year 0)</label><div class="iw"><span class="ipre" id="cur-inv">USD</span><input type="number" id="initialInv" value="100000" min="0" oninput="calc()"></div></div>
-      <div class="field"><label>Currency</label><select id="currency" onchange="updateCurrency();calc()"><option value="USD" selected>USD</option><option value="SGD">SGD</option><option value="RM">RM</option><option value="INR">INR</option></select></div>
+      <div class="field"><label for="initialInv">Initial investment (Year 0)</label><div class="iw"><span class="ipre" id="cur-inv">USD</span><input type="number" id="initialInv" value="100000" min="0" oninput="calc()"></div></div>
+      <div class="field"><label for="currency">Currency</label><select id="currency" onchange="updateCurrency();calc()"><option value="USD" selected>USD</option><option value="SGD">SGD</option><option value="RM">RM</option><option value="INR">INR</option></select></div>
     </div>
-    <div class="field"><label>Discount rate (WACC / required return)</label>
+    <div class="field"><label for="discRate">Discount rate (WACC / required return)</label>
       <div class="sl-row"><input type="range" min="0.5" max="30" step="0.5" value="10" id="discRate" oninput="syncSl('discRate','drOut','%');calc()"><span class="sv" id="drOut">10%</span></div>
       <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:3px"><span>Risk-free</span><span>FD rate</span><span>Equity avg</span><span>High risk</span><span>Speculative</span></div>
     </div>
-    <div class="field"><label>Terminal growth rate (for perpetuity)</label>
+    <div class="field"><label for="termGrowth">Terminal growth rate (for perpetuity)</label>
       <div class="sl-row"><input type="range" min="0" max="10" step="0.5" value="3" id="termGrowth" oninput="syncSl('termGrowth','tgOut','%');calc()"><span class="sv" id="tgOut">3%</span></div>
     </div>
   </div>
@@ -135,13 +135,13 @@ footer a:hover{color:var(--t2)}
     <div class="sec-lbl">ANNUAL CASH FLOWS</div>
     <div class="cashflow-rows" id="cfRows"></div>
     <div class="add-cf-row">
-      <div class="iw" style="flex:1"><span class="ipre" id="cur-new">USD</span><input type="number" id="newCF" placeholder="New cash flow..." oninput=""></div>
+      <div class="iw" style="flex:1"><span class="ipre" id="cur-new">USD</span><input type="number" id="newCF" aria-label="New cash flow" placeholder="New cash flow..." oninput=""></div>
       <button class="btn sm" onclick="addCF()">+ Add year</button>
       <button class="btn sm" onclick="removeCF()">− Year</button>
     </div>
     <div style="margin-top:8px;display:flex;gap:8px">
       <button class="btn sm" onclick="applyGrowth()">Apply growth rate to all</button>
-      <div class="iw" style="flex:1"><span class="ipre">%</span><input type="number" id="growthApply" value="5" placeholder="5"></div>
+      <div class="iw" style="flex:1"><span class="ipre">%</span><input type="number" id="growthApply" aria-label="Growth rate to apply, percent" value="5" placeholder="5"></div>
     </div>
   </div>
 
@@ -167,6 +167,7 @@ footer a:hover{color:var(--t2)}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="assets/finance-math.js"></script>
 <script>
 let cashFlows=[50000,60000,70000,80000,90000];
 let npvChart;
@@ -175,27 +176,14 @@ function v(id){return parseFloat(document.getElementById(id).value)||0}
 function fmt(n){const c=document.getElementById('currency').value;return c+' '+Math.round(Math.abs(n)).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}
 function updateCurrency(){const c=document.getElementById('currency').value;['cur-inv','cur-new'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=c})}
 
-function calcNPV(flows,inv,rate){
-  const r=rate/100;
-  let npv=-inv;
-  flows.forEach((cf,i)=>{npv+=cf/Math.pow(1+r,i+1)});
-  return npv
-}
-
-function calcIRR(flows,inv){
-  let lo=0,hi=500;
-  for(let i=0;i<100;i++){
-    const mid=(lo+hi)/2;
-    calcNPV(flows,inv,mid)>0?lo=mid:hi=mid
-  }
-  return (lo+hi)/2
-}
+function calcNPV(flows,inv,rate){return FinanceMath.npv(flows,inv,rate/100)}
+function calcIRR(flows,inv){const r=FinanceMath.irr(flows,inv);return r===null?null:r*100}
 
 function buildCFRows(){
   document.getElementById('cfRows').innerHTML=cashFlows.map((cf,i)=>{
     const rate=v('discRate')/100;
     const pv=cf/Math.pow(1+rate,i+1);
-    return`<div class="cf-row"><div class="cf-yr">Yr ${i+1}</div><div class="cf-inp"><div class="iw"><span class="ipre" style="font-size:11px">${document.getElementById('currency').value}</span><input type="number" value="${cf}" oninput="cashFlows[${i}]=parseFloat(this.value)||0;calc()"></div></div><div class="cf-pv">${fmt(pv)}</div><button class="cf-del" onclick="deleteCF(${i})">×</button></div>`
+    return`<div class="cf-row"><div class="cf-yr">Yr ${i+1}</div><div class="cf-inp"><div class="iw"><span class="ipre" style="font-size:11px">${document.getElementById('currency').value}</span><input type="number" aria-label="Cash flow for year ${i+1}" value="${cf}" oninput="cashFlows[${i}]=parseFloat(this.value)||0;calc()"></div></div><div class="cf-pv">${fmt(pv)}</div><button class="cf-del" onclick="deleteCF(${i})">×</button></div>`
   }).join('')
 }
 
@@ -206,9 +194,9 @@ function addCF(){
   calc()
 }
 function removeCF(){if(cashFlows.length>1){cashFlows.pop();calc()}}
-function deleteCF(i){cashFlows.splice(i,1);calc()}
+function deleteCF(i){if(cashFlows.length>1)cashFlows.splice(i,1);calc()}
 function applyGrowth(){
-  const g=parseFloat(document.getElementById('growthApply').value)||5;
+  const g=v('growthApply');
   const base=cashFlows[0];
   cashFlows=cashFlows.map((_,i)=>Math.round(base*Math.pow(1+g/100,i)));
   calc()
@@ -218,11 +206,11 @@ function buildResult(){
   const inv=v('initialInv'),rate=v('discRate'),tg=v('termGrowth');
   const npv=calcNPV(cashFlows,inv,rate);
   const irr=calcIRR(cashFlows,inv);
-  const tv=cashFlows[cashFlows.length-1]*(1+tg/100)/((rate-tg)/100);
-  const tvPV=tv/Math.pow(1+rate/100,cashFlows.length);
-  const npvWithTV=npv+tvPV;
+  const tvPV=FinanceMath.terminalValue(cashFlows,rate/100,tg/100);
+  const npvWithTV=tvPV===null?null:npv+tvPV;
+  const irrText=irr===null?'n/a':irr.toFixed(1)+'%';
   const payback=calcPayback(cashFlows,inv);
-  const multiple=(cashFlows.reduce((s,c)=>s+c,0))/inv;
+  const multiple=inv>0?cashFlows.reduce((s,c)=>s+c,0)/inv:0;
   const isPos=npv>=0;
 
   document.getElementById('resultCard').innerHTML=`
@@ -231,15 +219,15 @@ function buildResult(){
       <span class="result-verdict ${isPos?'pos-v':'neg-v'}">${isPos?'Value creating':'Value destroying'}</span>
     </div>
     <div class="stats-grid">
-      <div class="stat"><div class="stat-lbl">NPV + TERMINAL VALUE</div><div class="stat-val ${npvWithTV>=0?'good':'bad'}">${npvWithTV>=0?'+':'−'}${fmt(Math.abs(npvWithTV))}</div></div>
-      <div class="stat"><div class="stat-lbl">INTERNAL RATE OF RETURN</div><div class="stat-val ${irr>=rate?'good':'bad'}">${irr.toFixed(1)}%</div></div>
+      <div class="stat"><div class="stat-lbl">NPV + TERMINAL VALUE</div><div class="stat-val ${npvWithTV===null?'warn':npvWithTV>=0?'good':'bad'}">${npvWithTV===null?'n/a':(npvWithTV>=0?'+':'−')+fmt(npvWithTV)}</div></div>
+      <div class="stat"><div class="stat-lbl">INTERNAL RATE OF RETURN</div><div class="stat-val ${irr===null?'warn':irr>=rate?'good':'bad'}">${irrText}</div></div>
       <div class="stat"><div class="stat-lbl">PAYBACK PERIOD</div><div class="stat-val ${payback<=cashFlows.length?'good':'warn'}">${payback<=cashFlows.length?payback+' yrs':'> '+cashFlows.length+' yrs'}</div></div>
-      <div class="stat"><div class="stat-lbl">CASH MULTIPLE</div><div class="stat-val ${multiple>=2?'good':multiple>=1?'warn':'bad'}">${multiple.toFixed(2)}×</div></div>
+      <div class="stat"><div class="stat-lbl">CASH MULTIPLE</div><div class="stat-val ${multiple>=2?'good':multiple>=1?'warn':'bad'}">${inv>0?multiple.toFixed(2)+'×':'n/a'}</div></div>
     </div>
     <div class="insight">
       ${isPos?`This investment <span>creates ${document.getElementById('currency').value} ${Math.round(Math.abs(npv)).toLocaleString('en-US')}</span> of value at a <span>${rate}% discount rate</span>.`:`This investment <span>destroys ${document.getElementById('currency').value} ${Math.round(Math.abs(npv)).toLocaleString('en-US')}</span> of value at a <span>${rate}% discount rate</span>.`}
-      The IRR of <span>${irr.toFixed(1)}%</span> is <span>${irr>=rate?'above':'below'}</span> your required return — meaning this investment ${irr>=rate?'clears':'fails'} your hurdle rate.
-      ${cashFlows.length>=2?`The terminal value adds <span>${fmt(tvPV)}</span> (assuming ${tg}% perpetuity growth), bringing total NPV to <span>${npvWithTV>=0?'+':'−'}${fmt(Math.abs(npvWithTV))}</span>.`:''}
+      ${irr===null?'These cash flows have no single IRR, so judge this one on NPV.':`The IRR of <span>${irrText}</span> is <span>${irr>=rate?'above':'below'}</span> your required return — meaning this investment ${irr>=rate?'clears':'fails'} your hurdle rate.`}
+      ${tvPV===null?'A terminal value needs growth below the discount rate, so none is shown.':cashFlows.length>=2?`The terminal value adds <span>${fmt(tvPV)}</span> (assuming ${tg}% perpetuity growth), bringing total NPV to <span>${npvWithTV>=0?'+':'−'}${fmt(npvWithTV)}</span>.`:''}
     </div>`
 }
 

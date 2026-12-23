@@ -72,8 +72,8 @@ footer a:hover{color:var(--t2)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/retheme.css?v=20260802b">
-<link rel="stylesheet" href="assets/system.css?v=20261026">
+<link rel="stylesheet" href="assets/retheme.css?v=20261223">
+<link rel="stylesheet" href="assets/system.css?v=20261223">
 </head>
 <body>
 <div class="ak-prog" aria-hidden="true"></div>
@@ -117,12 +117,12 @@ footer a:hover{color:var(--t2)}
     <div class="section">
       <div class="sec-lbl">COMPOUND INTEREST</div>
       <div class="row2">
-        <div class="field"><label>Principal</label><div class="iw"><span class="ipre">$</span><input type="number" id="ci-p" value="10000" oninput="calcCI()"></div></div>
-        <div class="field"><label>Monthly contribution</label><div class="iw"><span class="ipre">$</span><input type="number" id="ci-m" value="500" oninput="calcCI()"></div></div>
+        <div class="field"><label for="ci-p">Principal</label><div class="iw"><span class="ipre">$</span><input type="number" id="ci-p" value="10000" oninput="calcCI()"></div></div>
+        <div class="field"><label for="ci-m">Monthly contribution</label><div class="iw"><span class="ipre">$</span><input type="number" id="ci-m" value="500" oninput="calcCI()"></div></div>
       </div>
-      <div class="field"><label>Annual interest rate</label><div class="sl-row"><input type="range" min="0.5" max="30" step="0.5" value="8" id="ci-r" oninput="sv('ci-r','ci-rv','%');calcCI()"><span class="sv" id="ci-rv">8%</span></div></div>
-      <div class="field"><label>Time horizon</label><div class="sl-row"><input type="range" min="1" max="40" step="1" value="10" id="ci-t" oninput="sv('ci-t','ci-tv',' yrs');calcCI()"><span class="sv" id="ci-tv">10 yrs</span></div></div>
-      <div class="field"><label>Compounding frequency</label><select id="ci-freq" onchange="calcCI()"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="2">Semi-annual</option><option value="1">Annually</option></select></div>
+      <div class="field"><label for="ci-r">Annual interest rate</label><div class="sl-row"><input type="range" min="0.5" max="30" step="0.5" value="8" id="ci-r" oninput="sv('ci-r','ci-rv','%');calcCI()"><span class="sv" id="ci-rv">8%</span></div></div>
+      <div class="field"><label for="ci-t">Time horizon</label><div class="sl-row"><input type="range" min="1" max="40" step="1" value="10" id="ci-t" oninput="sv('ci-t','ci-tv',' yrs');calcCI()"><span class="sv" id="ci-tv">10 yrs</span></div></div>
+      <div class="field"><label for="ci-freq">Compounding frequency</label><select id="ci-freq" onchange="calcCI()"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="2">Semi-annual</option><option value="1">Annually</option></select></div>
     </div>
     <div class="result-box" id="ci-result"></div>
     <div class="chart-wrap"><canvas id="ci-chart"></canvas></div>
@@ -133,11 +133,11 @@ footer a:hover{color:var(--t2)}
     <div class="section">
       <div class="sec-lbl">LOAN &amp; EMI</div>
       <div class="row2">
-        <div class="field"><label>Loan amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="l-p" value="300000" oninput="calcLoan()"></div></div>
-        <div class="field"><label>Loan term</label><div class="iw"><input type="number" id="l-t" value="30" oninput="calcLoan()"><span class="isuf">yrs</span></div></div>
+        <div class="field"><label for="l-p">Loan amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="l-p" value="300000" oninput="calcLoan()"></div></div>
+        <div class="field"><label for="l-t">Loan term</label><div class="iw"><input type="number" id="l-t" value="30" oninput="calcLoan()"><span class="isuf">yrs</span></div></div>
       </div>
-      <div class="field"><label>Annual interest rate</label><div class="sl-row"><input type="range" min="1" max="20" step="0.1" value="4.5" id="l-r" oninput="sv('l-r','l-rv','%');calcLoan()"><span class="sv" id="l-rv">4.5%</span></div></div>
-      <div class="field"><label>Down payment</label><div class="sl-row"><input type="range" min="0" max="50" step="1" value="10" id="l-d" oninput="sv('l-d','l-dv','%');calcLoan()"><span class="sv" id="l-dv">10%</span></div></div>
+      <div class="field"><label for="l-r">Annual interest rate</label><div class="sl-row"><input type="range" min="1" max="20" step="0.1" value="4.5" id="l-r" oninput="sv('l-r','l-rv','%');calcLoan()"><span class="sv" id="l-rv">4.5%</span></div></div>
+      <div class="field"><label for="l-d">Down payment</label><div class="sl-row"><input type="range" min="0" max="50" step="1" value="10" id="l-d" oninput="sv('l-d','l-dv','%');calcLoan()"><span class="sv" id="l-dv">10%</span></div></div>
     </div>
     <div class="result-box" id="l-result"></div>
     <div class="chart-wrap"><canvas id="l-chart"></canvas></div>
@@ -148,11 +148,11 @@ footer a:hover{color:var(--t2)}
     <div class="section">
       <div class="sec-lbl">CAGR &amp; INVESTMENT RETURNS</div>
       <div class="row2">
-        <div class="field"><label>Starting value</label><div class="iw"><span class="ipre">$</span><input type="number" id="cg-s" value="10000" oninput="calcCAGR()"></div></div>
-        <div class="field"><label>Ending value</label><div class="iw"><span class="ipre">$</span><input type="number" id="cg-e" value="32000" oninput="calcCAGR()"></div></div>
+        <div class="field"><label for="cg-s">Starting value</label><div class="iw"><span class="ipre">$</span><input type="number" id="cg-s" value="10000" oninput="calcCAGR()"></div></div>
+        <div class="field"><label for="cg-e">Ending value</label><div class="iw"><span class="ipre">$</span><input type="number" id="cg-e" value="32000" oninput="calcCAGR()"></div></div>
       </div>
-      <div class="field"><label>Number of years</label><div class="sl-row"><input type="range" min="1" max="30" step="1" value="10" id="cg-t" oninput="sv('cg-t','cg-tv',' yrs');calcCAGR()"><span class="sv" id="cg-tv">10 yrs</span></div></div>
-      <div class="field"><label>Benchmark to compare (e.g. FD rate)</label><div class="sl-row"><input type="range" min="0" max="15" step="0.5" value="4" id="cg-b" oninput="sv('cg-b','cg-bv','%');calcCAGR()"><span class="sv" id="cg-bv">4%</span></div></div>
+      <div class="field"><label for="cg-t">Number of years</label><div class="sl-row"><input type="range" min="1" max="30" step="1" value="10" id="cg-t" oninput="sv('cg-t','cg-tv',' yrs');calcCAGR()"><span class="sv" id="cg-tv">10 yrs</span></div></div>
+      <div class="field"><label for="cg-b">Benchmark to compare (e.g. FD rate)</label><div class="sl-row"><input type="range" min="0" max="15" step="0.5" value="4" id="cg-b" oninput="sv('cg-b','cg-bv','%');calcCAGR()"><span class="sv" id="cg-bv">4%</span></div></div>
     </div>
     <div class="result-box" id="cg-result"></div>
   </div>
@@ -161,9 +161,9 @@ footer a:hover{color:var(--t2)}
   <div class="panel" id="p-rule72">
     <div class="section">
       <div class="sec-lbl">RULE OF 72 &amp; DOUBLING TIME</div>
-      <div class="field"><label>Annual return rate</label><div class="sl-row"><input type="range" min="0.5" max="30" step="0.5" value="8" id="r72-r" oninput="sv('r72-r','r72-rv','%');calcR72()"><span class="sv" id="r72-rv">8%</span></div></div>
-      <div class="field"><label>Starting amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="r72-p" value="10000" oninput="calcR72()"></div></div>
-      <div class="field"><label>Number of doublings to simulate</label><div class="sl-row"><input type="range" min="1" max="8" step="1" value="4" id="r72-d" oninput="sv('r72-d','r72-dv',' ×');calcR72()"><span class="sv" id="r72-dv">4 ×</span></div></div>
+      <div class="field"><label for="r72-r">Annual return rate</label><div class="sl-row"><input type="range" min="0.5" max="30" step="0.5" value="8" id="r72-r" oninput="sv('r72-r','r72-rv','%');calcR72()"><span class="sv" id="r72-rv">8%</span></div></div>
+      <div class="field"><label for="r72-p">Starting amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="r72-p" value="10000" oninput="calcR72()"></div></div>
+      <div class="field"><label for="r72-d">Number of doublings to simulate</label><div class="sl-row"><input type="range" min="1" max="8" step="1" value="4" id="r72-d" oninput="sv('r72-d','r72-dv',' ×');calcR72()"><span class="sv" id="r72-dv">4 ×</span></div></div>
     </div>
     <div class="result-box" id="r72-result"></div>
   </div>
@@ -172,10 +172,10 @@ footer a:hover{color:var(--t2)}
   <div class="panel" id="p-inflation">
     <div class="section">
       <div class="sec-lbl">INFLATION EROSION</div>
-      <div class="field"><label>Today's amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="inf-p" value="100000" oninput="calcInflation()"></div></div>
-      <div class="field"><label>Annual inflation rate</label><div class="sl-row"><input type="range" min="0.5" max="15" step="0.5" value="3.5" id="inf-r" oninput="sv('inf-r','inf-rv','%');calcInflation()"><span class="sv" id="inf-rv">3.5%</span></div></div>
-      <div class="field"><label>Time horizon</label><div class="sl-row"><input type="range" min="1" max="40" step="1" value="20" id="inf-t" oninput="sv('inf-t','inf-tv',' yrs');calcInflation()"><span class="sv" id="inf-tv">20 yrs</span></div></div>
-      <div class="field"><label>Required return to beat inflation</label><div class="sl-row"><input type="range" min="0" max="15" step="0.5" value="6" id="inf-req" oninput="sv('inf-req','inf-reqv','%');calcInflation()"><span class="sv" id="inf-reqv">6%</span></div></div>
+      <div class="field"><label for="inf-p">Today's amount</label><div class="iw"><span class="ipre">$</span><input type="number" id="inf-p" value="100000" oninput="calcInflation()"></div></div>
+      <div class="field"><label for="inf-r">Annual inflation rate</label><div class="sl-row"><input type="range" min="0.5" max="15" step="0.5" value="3.5" id="inf-r" oninput="sv('inf-r','inf-rv','%');calcInflation()"><span class="sv" id="inf-rv">3.5%</span></div></div>
+      <div class="field"><label for="inf-t">Time horizon</label><div class="sl-row"><input type="range" min="1" max="40" step="1" value="20" id="inf-t" oninput="sv('inf-t','inf-tv',' yrs');calcInflation()"><span class="sv" id="inf-tv">20 yrs</span></div></div>
+      <div class="field"><label for="inf-req">Required return to beat inflation</label><div class="sl-row"><input type="range" min="0" max="15" step="0.5" value="6" id="inf-req" oninput="sv('inf-req','inf-reqv','%');calcInflation()"><span class="sv" id="inf-reqv">6%</span></div></div>
     </div>
     <div class="result-box" id="inf-result"></div>
     <div class="chart-wrap"><canvas id="inf-chart"></canvas></div>
@@ -186,16 +186,16 @@ footer a:hover{color:var(--t2)}
     <div class="section">
       <div class="sec-lbl">RETIREMENT PLANNER</div>
       <div class="row2">
-        <div class="field"><label>Current age</label><div class="iw"><input type="number" id="rt-age" value="30" oninput="calcRetire()"><span class="isuf">yrs</span></div></div>
-        <div class="field"><label>Retirement age</label><div class="iw"><input type="number" id="rt-ret" value="60" oninput="calcRetire()"><span class="isuf">yrs</span></div></div>
+        <div class="field"><label for="rt-age">Current age</label><div class="iw"><input type="number" id="rt-age" value="30" oninput="calcRetire()"><span class="isuf">yrs</span></div></div>
+        <div class="field"><label for="rt-ret">Retirement age</label><div class="iw"><input type="number" id="rt-ret" value="60" oninput="calcRetire()"><span class="isuf">yrs</span></div></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Current savings</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-save" value="50000" oninput="calcRetire()"></div></div>
-        <div class="field"><label>Monthly contribution</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-contrib" value="1500" oninput="calcRetire()"></div></div>
+        <div class="field"><label for="rt-save">Current savings</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-save" value="50000" oninput="calcRetire()"></div></div>
+        <div class="field"><label for="rt-contrib">Monthly contribution</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-contrib" value="1500" oninput="calcRetire()"></div></div>
       </div>
-      <div class="field"><label>Expected annual return</label><div class="sl-row"><input type="range" min="1" max="20" step="0.5" value="7" id="rt-r" oninput="sv('rt-r','rt-rv','%');calcRetire()"><span class="sv" id="rt-rv">7%</span></div></div>
-      <div class="field"><label>Monthly income needed in retirement</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-need" value="5000" oninput="calcRetire()"></div></div>
-      <div class="field"><label>Inflation rate</label><div class="sl-row"><input type="range" min="0.5" max="10" step="0.5" value="3" id="rt-inf" oninput="sv('rt-inf','rt-infv','%');calcRetire()"><span class="sv" id="rt-infv">3%</span></div></div>
+      <div class="field"><label for="rt-r">Expected annual return</label><div class="sl-row"><input type="range" min="1" max="20" step="0.5" value="7" id="rt-r" oninput="sv('rt-r','rt-rv','%');calcRetire()"><span class="sv" id="rt-rv">7%</span></div></div>
+      <div class="field"><label for="rt-need">Monthly income needed in retirement</label><div class="iw"><span class="ipre">$</span><input type="number" id="rt-need" value="5000" oninput="calcRetire()"></div></div>
+      <div class="field"><label for="rt-inf">Inflation rate</label><div class="sl-row"><input type="range" min="0.5" max="10" step="0.5" value="3" id="rt-inf" oninput="sv('rt-inf','rt-infv','%');calcRetire()"><span class="sv" id="rt-infv">3%</span></div></div>
     </div>
     <div class="result-box" id="rt-result"></div>
   </div>
@@ -207,6 +207,7 @@ footer a:hover{color:var(--t2)}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="assets/finance-math.js"></script>
 <script>
 const charts={};
 const fmt=(n,pre='USD')=>pre+' '+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
@@ -226,31 +227,28 @@ function show(id){
 
 function calcCI(){
   const P=v('ci-p'),m=v('ci-m'),r=v('ci-r')/100,t=iv('ci-t'),n=parseInt(document.getElementById('ci-freq').value);
-  const rn=r/n;
-  let fv=P*Math.pow(1+rn,n*t)+m*((Math.pow(1+rn,n*t)-1)/rn)*(1+rn/12);
-  fv=Math.round(fv);
+  const fv=Math.round(FinanceMath.savings(P,m,r,n,t));
   const totalContrib=Math.round(P+m*12*t),interest=fv-totalContrib,multiple=fv/Math.max(totalContrib,1);
   document.getElementById('ci-result').innerHTML=`
     <div class="res-main"><div><div class="res-val">${fmt(fv)}</div><div class="res-lbl">Future value after ${t} years</div></div><span class="res-tag">${multiple.toFixed(1)}× money</span></div>
     <div class="stats"><div class="stat"><div class="stat-lbl">TOTAL CONTRIBUTED</div><div class="stat-val">${fmt(totalContrib)}</div></div><div class="stat"><div class="stat-lbl">INTEREST EARNED</div><div class="stat-val good">${fmt(interest)}</div></div></div>
-    <div class="insight">At <span>${v('ci-r')}% p.a.</span>, interest accounts for <span>${Math.round(interest/fv*100)}%</span> of your final balance — the remaining <span>${Math.round(totalContrib/fv*100)}%</span> is what you put in.</div>`;
+    <div class="insight">At <span>${v('ci-r')}% p.a.</span>, interest accounts for <span>${Math.round(interest/fv*100)}%</span> of your final balance — the remaining <span>${Math.round(totalContrib/fv*100)}%</span> is what you put in. Contributions are counted at the end of each month.</div>`;
   const labels=[],princ=[],intArr=[];
-  for(let yr=0;yr<=t;yr++){let fvy=P*Math.pow(1+rn,n*yr)+m*((Math.pow(1+rn,n*yr)-1)/rn)*(1+rn/12);const tc2=P+m*12*yr;labels.push(yr===0?'Now':`Yr ${yr}`);princ.push(Math.round(tc2));intArr.push(Math.round(Math.max(0,fvy-tc2)))}
-  mkChart('ci-chart',{type:'bar',data:{labels,datasets:[{label:'Contributions',data:princ,backgroundColor:'rgba(232,103,58,0.5)'},{label:'Interest',data:intArr,backgroundColor:'rgba(63,185,80,0.5)'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},maxTicksLimit:8}},y:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'RM '+(n/1000).toFixed(0)+'k':'RM '+n}}},plugins:{legend:{display:false}}}})
+  for(let yr=0;yr<=t;yr++){const fvy=FinanceMath.savings(P,m,r,n,yr),tc2=P+m*12*yr;labels.push(yr===0?'Now':`Yr ${yr}`);princ.push(Math.round(tc2));intArr.push(Math.round(Math.max(0,fvy-tc2)))}
+  mkChart('ci-chart',{type:'bar',data:{labels,datasets:[{label:'Contributions',data:princ,backgroundColor:'rgba(232,103,58,0.5)'},{label:'Interest',data:intArr,backgroundColor:'rgba(63,185,80,0.5)'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},maxTicksLimit:8}},y:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'USD '+(n/1000).toFixed(0)+'k':'USD '+n}}},plugins:{legend:{display:false}}}})
 }
 
 function calcLoan(){
   const loan=v('l-p'),t=v('l-t'),rAnn=v('l-r')/100,dp=v('l-d')/100;
-  const principal=loan*(1-dp),r=rAnn/12,n=t*12;
-  const emi=r>0?principal*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):principal/n;
-  const totalPay=emi*n,totalInt=totalPay-principal,intPct=Math.round(totalInt/totalPay*100);
+  const principal=loan*(1-dp),plan=FinanceMath.loan(principal,rAnn,t);
+  const emi=plan.payment,totalPay=plan.total,totalInt=totalPay-principal,intPct=Math.round(totalInt/totalPay*100);
   document.getElementById('l-result').innerHTML=`
     <div class="res-main"><div><div class="res-val">${fmt(Math.round(emi))}</div><div class="res-lbl">Monthly payment (EMI)</div></div><span class="res-tag">${intPct}% interest</span></div>
     <div class="stats"><div class="stat"><div class="stat-lbl">PRINCIPAL BORROWED</div><div class="stat-val">${fmt(Math.round(principal))}</div></div><div class="stat"><div class="stat-lbl">TOTAL INTEREST PAID</div><div class="stat-val bad">${fmt(Math.round(totalInt))}</div></div><div class="stat"><div class="stat-lbl">TOTAL REPAYMENT</div><div class="stat-val">${fmt(Math.round(totalPay))}</div></div><div class="stat"><div class="stat-lbl">DOWN PAYMENT</div><div class="stat-val">${fmt(Math.round(loan*dp))}</div></div></div>
     <div class="insight">Over ${t} years you pay <span>${fmt(Math.round(totalInt))}</span> in interest — <span>${(totalInt/principal*100).toFixed(0)}%</span> of the borrowed amount. Extra repayments early cut this dramatically.</div>`;
-  const labels=[],pBal=[],iBal=[];const step=Math.max(1,Math.floor(t/12));let bal=principal;
-  for(let yr=0;yr<=t;yr+=step){labels.push(yr===0?'Now':`Yr ${yr}`);const remN=(t-yr)*12;const intSoFar=totalInt*(1-remN/(t*12));pBal.push(Math.round(Math.max(0,bal)));iBal.push(Math.round(intSoFar));for(let mo=0;mo<step*12&&bal>0;mo++){const i=bal*r;const p2=emi-i;bal-=p2}}
-  mkChart('l-chart',{type:'bar',data:{labels,datasets:[{label:'Balance',data:pBal,backgroundColor:'rgba(232,103,58,0.5)'},{label:'Interest paid',data:iBal,backgroundColor:'rgba(248,81,73,0.4)'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9}}},y:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'RM '+(n/1000).toFixed(0)+'k':'RM '+n}}},plugins:{legend:{display:false}}}})
+  const labels=[],pBal=[],iBal=[];const step=Math.max(1,Math.floor(t/12));
+  for(let yr=0;yr<=t;yr+=step){const now=plan.at(yr*12);labels.push(yr===0?'Now':`Yr ${yr}`);pBal.push(Math.round(Math.max(0,now.balance)));iBal.push(Math.round(now.interest))}
+  mkChart('l-chart',{type:'bar',data:{labels,datasets:[{label:'Balance',data:pBal,backgroundColor:'rgba(232,103,58,0.5)'},{label:'Interest paid',data:iBal,backgroundColor:'rgba(248,81,73,0.4)'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9}}},y:{stacked:true,grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'USD '+(n/1000).toFixed(0)+'k':'USD '+n}}},plugins:{legend:{display:false}}}})
 }
 
 function calcCAGR(){
@@ -277,16 +275,16 @@ function calcR72(){
 
 function calcInflation(){
   const P=v('inf-p'),r=v('inf-r')/100,t=iv('inf-t'),req=v('inf-req')/100;
-  const realVal=Math.round(P*Math.pow(1-r,t)),loss=P-realVal,needed=Math.round(P*Math.pow(1+r,t));
+  const realVal=Math.round(FinanceMath.realValue(P,r,t)),loss=P-realVal,needed=Math.round(P*Math.pow(1+r,t));
   const withInv=Math.round(P*Math.pow(1+req,t)),realReturn=((1+req)/(1+r)-1)*100;
-  const cl=req>v('inf-r')+1?'good':req>v('inf-r')?'warn':'bad';
+  const cl=realReturn>1?'good':realReturn>0?'warn':'bad';
   document.getElementById('inf-result').innerHTML=`
     <div class="res-main"><div><div class="res-val bad">${fmt(realVal)}</div><div class="res-lbl">Real purchasing power in ${t} years</div></div><span class="res-tag bad">-${Math.round(loss/P*100)}% value</span></div>
     <div class="stats"><div class="stat"><div class="stat-lbl">VALUE LOST</div><div class="stat-val bad">-${fmt(loss)}</div></div><div class="stat"><div class="stat-lbl">NEED THIS AMOUNT</div><div class="stat-val warn">${fmt(needed)}</div></div><div class="stat"><div class="stat-lbl">WITH ${v('inf-req')}% RETURN</div><div class="stat-val ${cl}">${fmt(withInv)}</div></div><div class="stat"><div class="stat-lbl">REAL RETURN AFTER INF</div><div class="stat-val ${cl}">${realReturn.toFixed(1)}% p.a.</div></div></div>
-    <div class="insight">At <span>${v('inf-r')}%</span> inflation, your money halves every <span>${(72/v('inf-r')).toFixed(1)} years</span>. You need at least <span>${(v('inf-r')+1).toFixed(1)}%</span> return just to stay ahead.</div>`;
+    <div class="insight">At <span>${v('inf-r')}%</span> inflation, your money loses half its buying power every <span>${(Math.log(2)/Math.log(1+r)).toFixed(1)} years</span>. You need more than <span>${v('inf-r')}%</span> after tax just to stay ahead.</div>`;
   const labels=[],nominal=[],realArr=[],invArr=[];
-  for(let yr=0;yr<=t;yr+=Math.max(1,Math.floor(t/10))){labels.push(yr===0?'Now':`${yr}yr`);nominal.push(Math.round(P));realArr.push(Math.round(P*Math.pow(1-r,yr)));invArr.push(Math.round(P*Math.pow(1+req,yr)))}
-  mkChart('inf-chart',{type:'line',data:{labels,datasets:[{label:'Nominal',data:nominal,borderColor:'rgba(139,148,158,0.5)',borderWidth:1.5,pointRadius:0,borderDash:[4,4]},{label:'Real value',data:realArr,borderColor:'#f85149',borderWidth:2,pointRadius:0,fill:false},{label:'With return',data:invArr,borderColor:'#3fb950',borderWidth:2,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:gc()},ticks:{color:tc(),font:{size:9}}},y:{grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'RM '+(n/1000).toFixed(0)+'k':'RM '+n}}},plugins:{legend:{display:false}}}})
+  for(let yr=0;yr<=t;yr+=Math.max(1,Math.floor(t/10))){labels.push(yr===0?'Now':`${yr}yr`);nominal.push(Math.round(P));realArr.push(Math.round(FinanceMath.realValue(P,r,yr)));invArr.push(Math.round(P*Math.pow(1+req,yr)))}
+  mkChart('inf-chart',{type:'line',data:{labels,datasets:[{label:'Nominal',data:nominal,borderColor:'rgba(139,148,158,0.5)',borderWidth:1.5,pointRadius:0,borderDash:[4,4]},{label:'Real value',data:realArr,borderColor:'#f85149',borderWidth:2,pointRadius:0,fill:false},{label:'With return',data:invArr,borderColor:'#3fb950',borderWidth:2,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{color:gc()},ticks:{color:tc(),font:{size:9}}},y:{grid:{color:gc()},ticks:{color:tc(),font:{size:9},callback:n=>n>=1000?'USD '+(n/1000).toFixed(0)+'k':'USD '+n}}},plugins:{legend:{display:false}}}})
 }
 
 function calcRetire(){
@@ -294,6 +292,7 @@ function calcRetire(){
   const r=v('rt-r')/100,inf=v('rt-inf')/100,need=v('rt-need');
   const yrs=Math.max(1,ret-age),mr=r/12;
   const fv=save*Math.pow(1+mr,yrs*12)+contrib*((Math.pow(1+mr,yrs*12)-1)/mr);
+  const extra=FinanceMath.extraYears({saved:save,monthly:contrib,annual:r,inflation:inf,need,years:yrs});
   const realNeedMonthly=need*Math.pow(1+inf,yrs),corpus25x=realNeedMonthly*12*25;
   const corpus=Math.round(fv),gap=corpus25x-corpus,onTrack=corpus>=corpus25x;
   const extraNeeded=onTrack?0:Math.round(gap/(((Math.pow(1+mr,yrs*12)-1)/mr)));
@@ -301,7 +300,7 @@ function calcRetire(){
   document.getElementById('rt-result').innerHTML=`
     <div class="res-main"><div><div class="res-val ${cl}">${fmt(corpus)}</div><div class="res-lbl">Projected corpus at age ${ret}</div></div><span class="res-tag ${cl}">${onTrack?'On track':'Shortfall'}</span></div>
     <div class="stats"><div class="stat"><div class="stat-lbl">CORPUS NEEDED (25×)</div><div class="stat-val">${fmt(Math.round(corpus25x))}</div></div><div class="stat"><div class="stat-lbl">${onTrack?'SURPLUS':'SHORTFALL'}</div><div class="stat-val ${onTrack?'good':'bad'}">${onTrack?'+':'-'}${fmt(Math.abs(gap))}</div></div><div class="stat"><div class="stat-lbl">INFLATION-ADJ NEED/MO</div><div class="stat-val warn">${fmt(Math.round(realNeedMonthly))}</div></div><div class="stat"><div class="stat-lbl">${onTrack?'YEARS TO RETIRE':'EXTRA/MO NEEDED'}</div><div class="stat-val ${cl}">${onTrack?yrs+' yrs':'+'+fmt(extraNeeded)}</div></div></div>
-    <div class="insight">${onTrack?`You are on track — your corpus covers <span>${(corpus/corpus25x*100).toFixed(0)}%</span> of the 25× required amount (4% withdrawal rate).`:`You need an additional <span>${fmt(extraNeeded)}/month</span> to close the gap, or extend working years by <span>~${Math.round(Math.log(corpus25x/Math.max(corpus,1))/Math.log(1+r))} years</span>.`}</div>`
+    <div class="insight">${onTrack?`You are on track — your corpus covers <span>${(corpus/corpus25x*100).toFixed(0)}%</span> of the 25× required amount (4% withdrawal rate).`:`You need an additional <span>${fmt(extraNeeded)}/month</span> to close the gap${extra===null?'. Working longer alone does not close it at these rates':`, or about <span>${extra} more working ${extra===1?'year':'years'}</span>`}.`}</div>`
 }
 
 calcCI();calcLoan();calcCAGR();calcR72();calcInflation();calcRetire();
