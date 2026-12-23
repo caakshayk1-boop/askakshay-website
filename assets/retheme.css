@@ -167,3 +167,6 @@ body > nav{display:none}
   .ak-brand .dot{animation:none}
   .ak-prog{transition:none}
 }
+
+/* Narrow phones: room for the app launcher in the bar. Contact is in the footer and the next-step block. */
+@media(max-width:460px){.ak-bar .ak-links a[href="/#contact"]{display:none}}

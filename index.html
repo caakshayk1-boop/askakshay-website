@@ -107,6 +107,7 @@ img{max-width:100%;display:block}
   transition:transform .25s var(--ease),filter .25s;white-space:nowrap}
 .tcta:hover{transform:translateY(-1px);filter:brightness(1.08)}
 @media(max-width:860px){.stamp span.d{display:none}}
+@media(max-width:460px){.stamp .live{display:none}}
 @media(max-width:600px){.tcta{display:none}}
 
 /* ═══════════════════ NAV ═══════════════════ */
@@ -184,7 +185,7 @@ h1.hl em{font-style:normal;color:var(--lime)}
 .ti .t{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);font-weight:500}
 
 /* ═══════════════════ SECTIONS ═══════════════════ */
-main{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+main,div.main{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 .sec{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
 .sec:last-child{border-bottom:none}
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
@@ -1008,7 +1009,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
   </div>
 </div>
 
-<main>
+<div class="main" role="group" aria-label="More from Ask Akshay">
 <!-- ═══ 06 · ESSAYS ═══ -->
 <section class="sec" id="essays">
   <div class="shead rv">
@@ -1121,7 +1122,7 @@ h1.hl{font-size:clamp(38px,5.9vw,82px);max-width:15ch;line-height:.96;letter-spa
     </div>
   </div>
 </section>
-</main>
+</div>
 
 <!-- ═══ FOOTER ═══ -->
 <footer>
@@ -1553,6 +1554,6 @@ $('saveCard').addEventListener('click', function(){
 
 })();
 </script>
-<script defer src="/dock.js"></script>
+<script defer src="/dock.js" data-slot=".topbar .stamp, .ak-bar-in"></script>
 </body>
 </html>
